@@ -4,47 +4,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0B0B0B">
 <title>Vilion | A Taste of Excellence</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
-:root {
-  --black:#111111;
-  --black-soft:#191919;
-  --gold:#C6A15B;
-  --cream:#F5F0E8;
+:root{
+  --black:#0B0B0B;
+  --dark:#111111;
+  --card:#191919;
+  --card2:#202020;
+  --gold:#D4AF62;
+  --gold-dark:#B88635;
   --white:#FFFFFF;
-  --muted:#aaa39a;
+  --muted:#B8B8B8;
+  --border:#ffffff18;
   --serif:'Playfair Display',serif;
   --sans:'DM Sans',sans-serif;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--cream);color:var(--black)}
+body{
+  font-family:var(--sans);
+  background:var(--black);
+  color:var(--white);
+}
 button,a{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 img{display:block;width:100%;object-fit:cover}
+::selection{background:var(--gold);color:#111}
 
 .top-note{
   background:var(--gold);
-  color:#171717;
+  color:#111;
   text-align:center;
-  padding:9px 15px;
-  font-size:11px;
-  letter-spacing:2px;
-  font-weight:700;
+  padding:10px 15px;
+  font-size:10px;
+  letter-spacing:2.5px;
+  font-weight:800;
 }
 
 header{
-  height:82px;
+  min-height:84px;
   padding:0 7%;
-  background:var(--black);
+  background:#0B0B0B;
   color:white;
   display:flex;
   align-items:center;
@@ -52,139 +62,171 @@ header{
   position:sticky;
   top:0;
   z-index:50;
-  border-bottom:1px solid #ffffff13;
+  border-bottom:1px solid var(--border);
 }
 
 .logo{
   font-family:var(--serif);
-  font-size:30px;
-  letter-spacing:4px;
+  font-size:31px;
+  letter-spacing:5px;
   color:var(--gold);
+  line-height:1;
 }
 .logo small{
   display:block;
-  color:#eee;
+  color:#ddd;
   font-family:var(--sans);
   font-size:8px;
-  letter-spacing:4px;
+  letter-spacing:3px;
   text-align:center;
-  margin-top:2px;
+  margin-top:7px;
 }
 
-nav{display:flex;gap:32px;align-items:center}
+nav{display:flex;gap:30px;align-items:center}
 nav a{
-  color:#e6e1d9;
+  color:#ddd;
   font-size:12px;
   transition:.25s;
 }
 nav a:hover{color:var(--gold)}
 
-.header-actions{display:flex;align-items:center;gap:17px}
+.header-actions{display:flex;align-items:center;gap:13px}
 .cart-button{
-  background:transparent;
-  border:1px solid #ffffff45;
+  background:#171717;
+  border:1px solid #ffffff35;
   color:white;
-  padding:11px 15px;
-  border-radius:2px;
+  padding:12px 17px;
+  border-radius:30px;
   font-size:12px;
-}
-.cart-count{color:var(--gold);font-weight:700;margin-left:5px}
-.gold-button{
-  background:var(--gold);
-  color:#171717;
-  border:1px solid var(--gold);
-  padding:14px 23px;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:1.2px;
-  text-transform:uppercase;
   transition:.25s;
 }
-.gold-button:hover{background:#d8b875;transform:translateY(-2px)}
-.menu-toggle{display:none;background:none;border:0;color:white;font-size:25px}
+.cart-button i{color:var(--gold);margin-right:7px}
+.cart-button:hover{border-color:var(--gold)}
+.cart-count{
+  color:var(--gold);
+  font-weight:800;
+  margin-left:5px;
+}
+.gold-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  background:linear-gradient(135deg,#E2C47F,#B88635);
+  color:#111;
+  border:1px solid var(--gold);
+  padding:14px 24px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+.gold-button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px #d4af6235;
+}
+.menu-toggle{
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:23px;
+}
 
 .hero{
-  min-height:620px;
+  min-height:650px;
   background:
-    linear-gradient(90deg,rgba(0,0,0,.91),rgba(0,0,0,.62) 48%,rgba(0,0,0,.08)),
+    linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.65) 48%,rgba(0,0,0,.12)),
     url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=2000&q=90') center/cover;
   display:flex;
   align-items:center;
-  padding:80px 9%;
+  padding:85px 9%;
   color:white;
 }
 
-.hero-content{max-width:590px}
+.hero-content{max-width:610px}
 .eyebrow{
   color:var(--gold);
-  font-size:11px;
-  font-weight:700;
+  font-size:10px;
+  font-weight:800;
   letter-spacing:4px;
-  margin-bottom:22px;
+  margin-bottom:20px;
 }
 .hero h1{
   font-family:var(--serif);
-  font-size:clamp(48px,7vw,83px);
+  font-size:clamp(49px,7vw,86px);
   line-height:1.08;
   font-weight:500;
-  margin-bottom:22px;
+  margin-bottom:23px;
 }
 .hero h1 span{color:var(--gold);font-style:italic}
 .hero p{
-  color:#e0ddd8;
-  font-size:15px;
-  line-height:1.9;
-  max-width:440px;
+  color:#dedede;
+  font-size:14px;
+  line-height:2;
+  max-width:450px;
   margin-bottom:32px;
 }
 .hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
 .outline-button{
-  border:1px solid #ffffff8a;
-  background:transparent;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid #ffffff80;
+  background:#1118;
   color:white;
   padding:14px 23px;
-  font-size:11px;
+  border-radius:30px;
+  font-size:10px;
   letter-spacing:1px;
   text-transform:uppercase;
+  transition:.25s;
 }
 .outline-button:hover{border-color:var(--gold);color:var(--gold)}
 
-.section{padding:85px 7%}
-.section-heading{text-align:center;margin-bottom:42px}
-.section-heading .eyebrow{margin-bottom:12px}
+.section{padding:90px 7%}
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading .eyebrow{margin-bottom:13px}
 .section-heading h2{
   font-family:var(--serif);
-  font-size:clamp(32px,4vw,48px);
+  font-size:clamp(32px,4vw,49px);
   font-weight:500;
 }
 .section-heading p{
-  color:#77716a;
-  margin-top:12px;
+  color:var(--muted);
+  margin-top:13px;
   font-size:13px;
-  line-height:1.8;
+  line-height:1.9;
 }
 
-.showcase-section{background:var(--black);color:white}
+.showcase-section{
+  background:#111;
+  color:white;
+}
 .showcase{
   max-width:1150px;
-  height:440px;
+  height:450px;
   margin:auto;
   position:relative;
   overflow:hidden;
-  background:#222;
+  background:#191919;
+  border-radius:22px;
+  border:1px solid #ffffff18;
+  box-shadow:0 20px 60px #0008;
 }
 .showcase-image{
   position:absolute;
   inset:0;
   width:100%;
   height:100%;
-  transition:opacity .7s;
 }
 .showcase-image::after{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.35),transparent);
+  background:linear-gradient(90deg,rgba(0,0,0,.93),rgba(0,0,0,.58),rgba(0,0,0,.08));
 }
 .showcase-image img{height:100%;width:100%}
 .showcase-content{
@@ -193,26 +235,25 @@ nav a:hover{color:var(--gold)}
   left:7%;
   top:50%;
   transform:translateY(-50%);
-  max-width:440px;
+  max-width:450px;
 }
-.showcase-content .eyebrow{margin-bottom:15px}
 .showcase-content h3{
   font-family:var(--serif);
-  font-size:clamp(35px,5vw,57px);
+  font-size:clamp(35px,5vw,59px);
   font-weight:500;
-  margin-bottom:14px;
+  margin-bottom:15px;
 }
 .showcase-content p{
   color:#ddd;
   font-size:13px;
-  line-height:1.8;
-  margin-bottom:23px;
+  line-height:1.9;
+  margin-bottom:25px;
 }
 .showcase-controls{
   position:absolute;
   z-index:3;
-  right:30px;
-  bottom:27px;
+  right:27px;
+  bottom:25px;
   display:flex;
   align-items:center;
   gap:9px;
@@ -221,12 +262,20 @@ nav a:hover{color:var(--gold)}
   background:#111b;
   color:white;
   border:1px solid #ffffff65;
-  width:38px;
-  height:38px;
+  border-radius:50%;
+  width:39px;
+  height:39px;
+  transition:.2s;
 }
-.showcase-dots{display:flex;gap:6px;margin-right:10px}
+.showcase-controls button:hover{
+  background:var(--gold);
+  color:#111;
+}
+.showcase-dots{display:flex;gap:7px;margin-right:10px}
 .showcase-dots span{
-  width:7px;height:7px;border-radius:50%;
+  width:7px;
+  height:7px;
+  border-radius:50%;
   background:#ffffff65;
 }
 .showcase-dots span.active{background:var(--gold)}
@@ -234,61 +283,68 @@ nav a:hover{color:var(--gold)}
 .category-grid{
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  gap:17px;
+  gap:20px;
 }
 .category-card{
   position:relative;
-  height:220px;
+  height:235px;
   overflow:hidden;
   cursor:pointer;
-  background:#222;
+  background:#191919;
+  border-radius:18px;
+  border:1px solid #ffffff15;
 }
 .category-card img{
   height:100%;
   transition:transform .6s;
 }
-.category-card:hover img{transform:scale(1.08)}
+.category-card:hover img{transform:scale(1.09)}
 .category-card::after{
   content:"";
-  position:absolute;inset:0;
-  background:linear-gradient(0deg,rgba(0,0,0,.83),transparent 75%);
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(0,0,0,.92),transparent 80%);
 }
 .category-card h3{
-  position:absolute;z-index:2;
-  bottom:20px;left:20px;
+  position:absolute;
+  z-index:2;
+  bottom:21px;
+  left:20px;
   color:white;
   font-family:var(--serif);
-  font-size:22px;
+  font-size:21px;
   font-weight:500;
 }
 .category-card h3 span{
   display:block;
   color:var(--gold);
-  font:10px var(--sans);
+  font:9px var(--sans);
   letter-spacing:2px;
-  margin-top:7px;
+  margin-top:8px;
 }
 
-.menu-section{background:#eee8de}
+.menu-section{background:#111}
 .filter-row{
   display:flex;
   justify-content:center;
   gap:10px;
   flex-wrap:wrap;
-  margin-bottom:35px;
+  margin-bottom:38px;
 }
 .filter-button{
-  border:1px solid #d1c8bb;
-  background:transparent;
-  padding:10px 18px;
+  border:1px solid #ffffff28;
+  background:#191919;
+  padding:11px 19px;
+  border-radius:30px;
   font-size:11px;
-  color:#514b43;
-  transition:.2s;
+  color:#ddd;
+  transition:.25s;
 }
 .filter-button.active,.filter-button:hover{
-  background:var(--black);
-  color:var(--gold);
-  border-color:var(--black);
+  background:var(--gold);
+  color:#111;
+  border-color:var(--gold);
+  font-weight:700;
 }
 
 .product-grid{
@@ -297,61 +353,85 @@ nav a:hover{color:var(--gold)}
   gap:25px;
 }
 .product-card{
-  background:#fff;
+  background:#191919;
   overflow:hidden;
-  transition:transform .3s,box-shadow .3s;
+  border-radius:19px;
+  border:1px solid #ffffff16;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
 }
 .product-card:hover{
-  transform:translateY(-5px);
-  box-shadow:0 15px 35px #00000012;
+  transform:translateY(-7px);
+  border-color:#D4AF6270;
+  box-shadow:0 17px 40px #0008;
 }
-.product-image{height:245px;position:relative;overflow:hidden}
-.product-image img{height:100%;transition:transform .5s}
-.product-card:hover .product-image img{transform:scale(1.05)}
+.product-image{
+  height:250px;
+  position:relative;
+  overflow:hidden;
+}
+.product-image img{
+  height:100%;
+  transition:transform .5s;
+}
+.product-card:hover .product-image img{transform:scale(1.07)}
 .product-tag{
-  position:absolute;top:15px;left:15px;
-  background:var(--gold);color:#171717;
-  font-size:9px;font-weight:700;
-  letter-spacing:1px;padding:8px 11px;
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:var(--gold);
+  color:#111;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1px;
+  padding:9px 12px;
+  border-radius:20px;
 }
-.product-info{padding:22px}
+.product-info{padding:23px}
 .product-info h3{
   font-family:var(--serif);
   font-size:23px;
   font-weight:500;
-  margin-bottom:8px;
+  margin-bottom:9px;
+  color:#fff;
 }
 .product-info p{
-  color:#777;
+  color:#aaa;
   font-size:12px;
-  line-height:1.7;
-  min-height:40px;
+  line-height:1.8;
+  min-height:42px;
 }
 .product-bottom{
-  display:flex;align-items:center;
+  display:flex;
+  align-items:center;
   justify-content:space-between;
-  gap:10px;margin-top:19px;
+  gap:10px;
+  margin-top:20px;
 }
-.price{font-size:15px;font-weight:700}
+.price{font-size:15px;font-weight:800;color:var(--gold)}
 .add-button{
-  background:var(--black);
-  color:var(--gold);
-  border:1px solid var(--black);
-  padding:11px 14px;
+  background:var(--gold);
+  color:#111;
+  border:1px solid var(--gold);
+  padding:12px 15px;
+  border-radius:25px;
   font-size:10px;
-  letter-spacing:.7px;
+  font-weight:800;
+  letter-spacing:.6px;
   transition:.2s;
 }
-.add-button:hover{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.add-button:hover{
+  background:transparent;
+  color:var(--gold);
+}
 
 .campaign{
-  background:var(--black);
+  background:#171717;
   color:white;
   display:grid;
   grid-template-columns:1fr 1fr;
-  min-height:380px;
+  min-height:390px;
 }
-.campaign-image{min-height:350px}
+.campaign-image{min-height:350px;overflow:hidden}
 .campaign-image img{height:100%}
 .campaign-content{
   padding:65px 12%;
@@ -362,180 +442,286 @@ nav a:hover{color:var(--gold)}
 }
 .campaign-content h2{
   font-family:var(--serif);
-  font-size:clamp(34px,4vw,50px);
+  font-size:clamp(34px,4vw,51px);
   font-weight:500;
   margin:12px 0;
 }
 .campaign-content p{
-  color:#c8c2b8;
+  color:#bbb;
   font-size:13px;
-  line-height:1.8;
-  margin-bottom:24px;
+  line-height:1.9;
+  margin-bottom:25px;
 }
 
 .experience{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:55px;
+  gap:60px;
   align-items:center;
 }
-.experience img{height:420px}
+.experience img{
+  height:430px;
+  border-radius:22px;
+  border:1px solid #ffffff20;
+}
 .experience h2{
   font-family:var(--serif);
-  font-size:clamp(34px,4vw,48px);
+  font-size:clamp(34px,4vw,49px);
   font-weight:500;
   margin:14px 0 20px;
 }
-.experience p{color:#706b64;font-size:14px;line-height:2;margin-bottom:25px}
+.experience p{
+  color:#bbb;
+  font-size:13px;
+  line-height:2;
+  margin-bottom:26px;
+}
 
 .contact-strip{
-  background:#e9e1d5;
+  background:#171717;
+  border-top:1px solid #ffffff15;
+  border-bottom:1px solid #ffffff15;
   text-align:center;
-  padding:65px 20px;
+  padding:75px 20px;
 }
 .contact-strip h2{
   font-family:var(--serif);
-  font-size:37px;
+  font-size:38px;
   font-weight:500;
-  margin-bottom:12px;
+  margin-bottom:13px;
 }
-.contact-strip p{font-size:13px;color:#716b62;line-height:1.8}
+.contact-strip p{
+  font-size:13px;
+  color:#aaa;
+  line-height:1.8;
+}
 .contact-links{
-  display:flex;justify-content:center;gap:25px;
-  flex-wrap:wrap;margin-top:22px;font-size:13px;
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:27px;
 }
-.contact-links a{color:#765b2c}
+.contact-links a{
+  color:var(--gold);
+  background:#222;
+  border:1px solid #ffffff20;
+  padding:13px 18px;
+  border-radius:30px;
+  font-size:12px;
+  transition:.2s;
+}
+.contact-links a i{margin-right:8px}
+.contact-links a:hover{
+  background:var(--gold);
+  color:#111;
+}
 
 footer{
-  background:var(--black);
+  background:#080808;
   color:white;
-  padding:55px 7% 25px;
+  padding:58px 7% 25px;
 }
 .footer-main{
-  display:flex;justify-content:space-between;
-  flex-wrap:wrap;gap:35px;padding-bottom:40px;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:40px;
+  padding-bottom:42px;
 }
 .footer-brand p{
-  color:#aaa;font-size:12px;
-  line-height:1.8;max-width:270px;margin-top:17px;
+  color:#999;
+  font-size:12px;
+  line-height:1.9;
+  max-width:280px;
+  margin-top:19px;
 }
 .footer-column h4{
-  color:var(--gold);font-size:11px;
-  letter-spacing:2px;margin-bottom:17px;
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:19px;
 }
 .footer-column a{
-  display:block;color:#aaa;font-size:12px;
-  margin:11px 0;
+  display:block;
+  color:#aaa;
+  font-size:12px;
+  margin:13px 0;
+  transition:.2s;
+}
+.footer-column a i{
+  color:var(--gold);
+  width:18px;
 }
 .footer-column a:hover{color:var(--gold)}
 .copyright{
   border-top:1px solid #ffffff20;
-  padding-top:20px;color:#888;
-  font-size:10px;text-align:center;
+  padding-top:22px;
+  color:#777;
+  font-size:10px;
+  text-align:center;
 }
 
 .cart-panel{
-  position:fixed;z-index:100;
-  right:-430px;top:0;
+  position:fixed;
+  z-index:100;
+  right:-450px;
+  top:0;
   width:min(420px,100%);
-  height:100vh;background:var(--cream);
-  box-shadow:-10px 0 40px #0003;
-  padding:25px;transition:right .35s;
+  height:100vh;
+  background:#151515;
+  color:white;
+  border-left:1px solid #ffffff20;
+  box-shadow:-10px 0 40px #0008;
+  padding:26px;
+  transition:right .35s;
   overflow-y:auto;
 }
 .cart-panel.open{right:0}
 .cart-head{
-  display:flex;justify-content:space-between;
-  align-items:center;padding-bottom:20px;
-  border-bottom:1px solid #d9d0c3;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:21px;
+  border-bottom:1px solid #ffffff20;
 }
-.cart-head h2{font-family:var(--serif);font-size:27px}
-.close-cart{border:0;background:none;font-size:27px}
-.cart-items{padding:15px 0}
+.cart-head h2{
+  font-family:var(--serif);
+  font-size:27px;
+}
+.close-cart{
+  border:0;
+  background:#222;
+  color:white;
+  border-radius:50%;
+  width:38px;
+  height:38px;
+  font-size:20px;
+}
+.cart-items{padding:16px 0}
 .cart-item{
-  display:flex;justify-content:space-between;
-  gap:12px;padding:13px 0;
-  border-bottom:1px solid #ddd3c6;font-size:13px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px 0;
+  border-bottom:1px solid #ffffff18;
+  font-size:12px;
+  line-height:1.8;
 }
+.cart-item strong{color:#fff}
 .cart-item button{
-  border:0;background:none;color:#a44;
-  font-size:11px;
+  border:0;
+  background:none;
+  color:#e4a18f;
+  font-size:10px;
+  font-weight:700;
 }
 .cart-total{
-  display:flex;justify-content:space-between;
-  padding:20px 0;font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  padding:22px 0;
+  font-weight:800;
+  border-top:1px solid #ffffff20;
 }
-.cart-empty{color:#777;font-size:13px;padding:25px 0}
+.cart-total span:last-child{color:var(--gold)}
+.cart-empty{
+  color:#aaa;
+  font-size:13px;
+  padding:25px 0;
+  line-height:1.8;
+}
 .overlay{
-  position:fixed;inset:0;background:#0008;
-  z-index:90;display:none;
+  position:fixed;
+  inset:0;
+  background:#000b;
+  z-index:90;
+  display:none;
 }
 .overlay.show{display:block}
 
-@media(max-width:900px){
+@media(max-width:950px){
   header{padding:0 5%}
   nav{gap:16px}
   .category-grid{grid-template-columns:repeat(2,1fr)}
   .product-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:650px){
-  header{height:72px}
+  header{height:73px;min-height:73px}
   .logo{font-size:25px}
   .menu-toggle{display:block}
   nav{
-    display:none;position:absolute;top:72px;left:0;right:0;
-    background:#171717;padding:25px;
-    flex-direction:column;align-items:flex-start;
+    display:none;
+    position:absolute;
+    top:73px;
+    left:0;
+    right:0;
+    background:#111;
+    padding:25px 7%;
+    flex-direction:column;
+    align-items:flex-start;
     border-top:1px solid #ffffff20;
   }
   nav.open{display:flex}
   nav a{font-size:14px}
-  .header-actions{gap:8px}
+  .header-actions{gap:7px}
+  .cart-button{padding:10px 12px}
   .header-actions .gold-button{display:none}
   .hero{min-height:570px;padding:65px 7%}
   .hero h1{font-size:52px}
-  .section{padding:65px 6%}
-  .showcase{height:420px}
+  .section{padding:68px 6%}
+  .showcase{height:420px;border-radius:17px}
   .showcase-content{left:7%;right:7%}
-  .showcase-controls{right:15px;bottom:15px}
-  .category-grid{gap:10px}
-  .category-card{height:170px}
-  .category-card h3{font-size:18px;left:13px;bottom:14px}
-  .product-grid{grid-template-columns:1fr;gap:20px}
+  .showcase-controls{right:13px;bottom:13px}
+  .category-grid{gap:12px}
+  .category-card{height:175px;border-radius:14px}
+  .category-card h3{font-size:17px;left:13px;bottom:14px}
+  .category-card h3 span{font-size:8px}
+  .product-grid{grid-template-columns:1fr;gap:21px}
+  .product-card{border-radius:17px}
   .product-image{height:260px}
   .campaign{grid-template-columns:1fr}
   .campaign-image{height:260px;min-height:0}
-  .campaign-content{padding:45px 8%}
-  .experience{grid-template-columns:1fr;gap:28px}
-  .experience img{height:300px}
-  .contact-strip h2{font-size:30px}
+  .campaign-content{padding:48px 8%}
+  .experience{grid-template-columns:1fr;gap:30px}
+  .experience img{height:300px;border-radius:17px}
+  .contact-strip h2{font-size:31px}
+  .contact-links{gap:10px}
+  .footer-main{gap:35px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="top-note">AN EXPERIENCE OF EXCEPTIONAL TASTE & QUALITY</div>
+<div class="top-note">
+  <i class="fa-solid fa-crown"></i>
+  &nbsp; AN EXPERIENCE OF EXCEPTIONAL TASTE & QUALITY
+</div>
 
 <header>
-  <a href="#" class="logo">VILION<small>FAST FOOD RESTAURANT</small></a>
+  <a href="#home" class="logo">VILION<small>FAST FOOD RESTAURANT</small></a>
 
   <nav id="navigation">
-    <a href="#home">Home</a>
-    <a href="#menu">Our Menu</a>
-    <a href="#showcase">Discover</a>
-    <a href="#experience">Our Story</a>
-    <a href="#contact">Contact</a>
+    <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="#menu"><i class="fa-solid fa-utensils"></i> Our Menu</a>
+    <a href="#showcase"><i class="fa-solid fa-star"></i> Discover</a>
+    <a href="#experience"><i class="fa-solid fa-book-open"></i> Our Story</a>
+    <a href="#contact"><i class="fa-solid fa-phone"></i> Contact</a>
   </nav>
 
   <div class="header-actions">
     <button class="cart-button" onclick="openCart()">
+      <i class="fa-solid fa-bag-shopping"></i>
       CART <span class="cart-count" id="cartCount">0</span>
     </button>
-    <a href="#menu" class="gold-button">Order Now</a>
+    <a href="#menu" class="gold-button">
+      <i class="fa-solid fa-utensils"></i> Order Now
+    </a>
   </div>
 
-  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">
+    <i class="fa-solid fa-bars"></i>
+  </button>
 </header>
 
 <main>
@@ -546,8 +732,12 @@ footer{
     <h1>A Taste of <span>Excellence.</span></h1>
     <p>Discover exceptional flavours, beautifully prepared and thoughtfully presented. Every visit is an invitation to enjoy something special.</p>
     <div class="hero-buttons">
-      <a href="#menu" class="gold-button">Explore Our Menu</a>
-      <a href="#showcase" class="outline-button">Discover Vilion</a>
+      <a href="#menu" class="gold-button">
+        Explore Our Menu <i class="fa-solid fa-arrow-right"></i>
+      </a>
+      <a href="#showcase" class="outline-button">
+        <i class="fa-solid fa-play"></i> Discover Vilion
+      </a>
     </div>
   </div>
 </section>
@@ -565,16 +755,24 @@ footer{
         src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1500&q=85"
         alt="The Perfect Burger">
     </div>
+
     <div class="showcase-content">
       <div class="eyebrow" id="showcaseLabel">VILION SIGNATURE</div>
       <h3 id="showcaseTitle">The Perfect Burger</h3>
       <p id="showcaseDescription">A deliciously prepared favourite, made for those who appreciate exceptional flavour.</p>
-      <a href="#menu" class="gold-button">Explore This Favourite</a>
+      <a href="#menu" class="gold-button">
+        Explore This Favourite <i class="fa-solid fa-arrow-right"></i>
+      </a>
     </div>
+
     <div class="showcase-controls">
       <div class="showcase-dots" id="showcaseDots"></div>
-      <button onclick="previousSlide()" aria-label="Previous slide">‹</button>
-      <button onclick="nextSlide()" aria-label="Next slide">›</button>
+      <button onclick="previousSlide()" aria-label="Previous slide">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button onclick="nextSlide()" aria-label="Next slide">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
     </div>
   </div>
 </section>
@@ -591,14 +789,17 @@ footer{
       <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Burgers">
       <h3>Fast Foods<span>EXPLORE FAVOURITES</span></h3>
     </div>
+
     <div class="category-card" onclick="filterProducts('Local Foods')">
       <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Local food">
       <h3>Local & Traditional<span>AUTHENTIC FLAVOURS</span></h3>
     </div>
+
     <div class="category-card" onclick="filterProducts('Main Dishes')">
       <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80" alt="Main dishes">
       <h3>Main Dishes<span>BEAUTIFULLY PREPARED</span></h3>
     </div>
+
     <div class="category-card" onclick="filterProducts('Drinks')">
       <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80" alt="Drinks">
       <h3>Drinks & Refreshments<span>REFRESH YOUR MOMENT</span></h3>
@@ -628,22 +829,28 @@ footer{
   <div class="campaign-image">
     <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1100&q=85" alt="Vilion special food selection">
   </div>
+
   <div class="campaign-content">
     <div class="eyebrow">EXCLUSIVE EXPERIENCES</div>
     <h2>Something Special Is Always Worth Discovering.</h2>
     <p>Look out for exciting food packages, seasonal promotions and special selections from Vilion.</p>
-    <a href="#menu" class="gold-button">Explore Our Menu</a>
+    <a href="#menu" class="gold-button">
+      Explore Our Menu <i class="fa-solid fa-arrow-right"></i>
+    </a>
   </div>
 </section>
 
 <section class="section" id="experience">
   <div class="experience">
     <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85" alt="Elegant restaurant dining experience">
+
     <div>
       <div class="eyebrow">MORE THAN A MEAL</div>
       <h2>The Vilion Experience</h2>
       <p>At Vilion, every detail matters. From the flavours we serve to the experience we create, our aim is to make every visit memorable.</p>
-      <a href="#menu" class="gold-button">Discover Our Menu</a>
+      <a href="#menu" class="gold-button">
+        Discover Our Menu <i class="fa-solid fa-arrow-right"></i>
+      </a>
     </div>
   </div>
 </section>
@@ -652,10 +859,17 @@ footer{
   <div class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</div>
   <h2>Connect With Vilion</h2>
   <p>For orders and enquiries, reach us through our contact details.</p>
+
   <div class="contact-links">
-    <a href="tel:0740176319">Call: 0740176319</a>
-    <a href="https://wa.me/256740176319" target="_blank">WhatsApp Us</a>
-    <a href="mailto:danielkitibwa3@gmail.com">Email Vilion</a>
+    <a href="tel:0740176319">
+      <i class="fa-solid fa-phone"></i> Call: 0740176319
+    </a>
+    <a href="https://wa.me/256740176319" target="_blank" rel="noopener">
+      <i class="fa-brands fa-whatsapp"></i> WhatsApp Us
+    </a>
+    <a href="mailto:danielkitibwa3@gmail.com">
+      <i class="fa-solid fa-envelope"></i> Email Vilion
+    </a>
   </div>
 </section>
 
@@ -664,23 +878,26 @@ footer{
 <footer>
   <div class="footer-main">
     <div class="footer-brand">
-      <a href="#" class="logo">VILION<small>FAST FOOD RESTAURANT</small></a>
+      <a href="#home" class="logo">VILION<small>FAST FOOD RESTAURANT</small></a>
       <p>A taste of excellence. Discover exceptional flavours and a dining experience worth remembering.</p>
     </div>
+
     <div class="footer-column">
       <h4>EXPLORE</h4>
-      <a href="#home">Home</a>
-      <a href="#menu">Our Menu</a>
-      <a href="#showcase">Discover</a>
-      <a href="#experience">Our Story</a>
+      <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="#menu"><i class="fa-solid fa-utensils"></i> Our Menu</a>
+      <a href="#showcase"><i class="fa-solid fa-star"></i> Discover</a>
+      <a href="#experience"><i class="fa-solid fa-book-open"></i> Our Story</a>
     </div>
+
     <div class="footer-column">
       <h4>CONTACT</h4>
-      <a href="tel:0740176319">0740176319</a>
-      <a href="mailto:danielkitibwa3@gmail.com">Email Us</a>
-      <a href="https://wa.me/256740176319" target="_blank">WhatsApp</a>
+      <a href="tel:0740176319"><i class="fa-solid fa-phone"></i> 0740176319</a>
+      <a href="mailto:danielkitibwa3@gmail.com"><i class="fa-solid fa-envelope"></i> Email Us</a>
+      <a href="https://wa.me/256740176319" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
     </div>
   </div>
+
   <div class="copyright">© 2026 VILION FAST FOOD RESTAURANT. ALL RIGHTS RESERVED.</div>
 </footer>
 
@@ -688,17 +905,24 @@ footer{
 
 <aside class="cart-panel" id="cartPanel">
   <div class="cart-head">
-    <h2>Your Selection</h2>
-    <button class="close-cart" onclick="closeCart()">×</button>
+    <h2><i class="fa-solid fa-bag-shopping" style="color:var(--gold)"></i> Your Selection</h2>
+    <button class="close-cart" onclick="closeCart()" aria-label="Close cart">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
   </div>
+
   <div class="cart-items" id="cartItems">
     <p class="cart-empty">Your cart is waiting for something delicious.</p>
   </div>
+
   <div class="cart-total">
     <span>Total</span>
     <span id="cartTotal">UGX 0</span>
   </div>
-  <button class="gold-button" style="width:100%" onclick="checkout()">Order Through WhatsApp</button>
+
+  <button class="gold-button" style="width:100%" onclick="checkout()">
+    <i class="fa-brands fa-whatsapp"></i> Order Through WhatsApp
+  </button>
 </aside>
 
 <script>
@@ -790,6 +1014,7 @@ function money(value){
 
 function renderProducts(category="All"){
   const grid=document.getElementById("productGrid");
+
   const filtered=category==="All"
     ? products
     : products.filter(p=>p.category===category);
@@ -800,12 +1025,16 @@ function renderProducts(category="All"){
         <img src="${p.image}" alt="${p.name}" loading="lazy">
         <span class="product-tag">${p.tag}</span>
       </div>
+
       <div class="product-info">
         <h3>${p.name}</h3>
         <p>${p.description}</p>
+
         <div class="product-bottom">
           <span class="price">${money(p.price)}</span>
-          <button class="add-button" onclick="addToCart(${p.id})">ADD TO CART +</button>
+          <button class="add-button" onclick="addToCart(${p.id})">
+            <i class="fa-solid fa-plus"></i> ADD TO CART
+          </button>
         </div>
       </div>
     </article>
@@ -814,22 +1043,48 @@ function renderProducts(category="All"){
 
 function filterProducts(category,button){
   renderProducts(category);
-  document.querySelectorAll(".filter-button").forEach(b=>b.classList.remove("active"));
-  if(button) button.classList.add("active");
-  else{
+
+  document.querySelectorAll(".filter-button").forEach(b=>{
+    b.classList.remove("active");
+  });
+
+  if(button){
+    button.classList.add("active");
+  }else{
     document.querySelectorAll(".filter-button").forEach(b=>{
-      if(b.textContent.trim()==="All Selections" && category==="All") b.classList.add("active");
+      if(b.textContent.trim()==="All Selections" && category==="All"){
+        b.classList.add("active");
+      }
+      if(b.textContent.trim()==="Fast Foods" && category==="Fast Foods"){
+        b.classList.add("active");
+      }
+      if(b.textContent.trim()==="Local Foods" && category==="Local Foods"){
+        b.classList.add("active");
+      }
+      if(b.textContent.trim()==="Main Dishes" && category==="Main Dishes"){
+        b.classList.add("active");
+      }
+      if(b.textContent.trim()==="Drinks" && category==="Drinks"){
+        b.classList.add("active");
+      }
     });
   }
+
   document.getElementById("menu").scrollIntoView({behavior:"smooth"});
 }
 
 function addToCart(id){
   const product=products.find(p=>p.id===id);
   if(!product)return;
+
   const existing=cart.find(item=>item.id===id);
-  if(existing) existing.quantity++;
-  else cart.push({...product,quantity:1});
+
+  if(existing){
+    existing.quantity++;
+  }else{
+    cart.push({...product,quantity:1});
+  }
+
   updateCart();
   openCart();
 }
@@ -842,10 +1097,12 @@ function removeFromCart(id){
 function updateCart(){
   const count=cart.reduce((sum,item)=>sum+item.quantity,0);
   const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+
   document.getElementById("cartCount").textContent=count;
   document.getElementById("cartTotal").textContent=money(total);
 
   const container=document.getElementById("cartItems");
+
   if(!cart.length){
     container.innerHTML='<p class="cart-empty">Your cart is waiting for something delicious.</p>';
     return;
@@ -857,7 +1114,9 @@ function updateCart(){
         <strong>${item.name}</strong><br>
         ${item.quantity} × ${money(item.price)}
       </div>
-      <button onclick="removeFromCart(${item.id})">REMOVE</button>
+      <button onclick="removeFromCart(${item.id})">
+        <i class="fa-solid fa-trash"></i> REMOVE
+      </button>
     </div>
   `).join("");
 }
@@ -879,20 +1138,24 @@ function checkout(){
   }
 
   const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
-  let message="Hello Vilion, I would like to place an order:%0A%0A";
+
+  let message="Hello Vilion, I would like to place an order:\n\n";
 
   cart.forEach(item=>{
-    message+=encodeURIComponent(item.name+" x "+item.quantity+" - "+money(item.price*item.quantity))+"%0A";
+    message+=item.name+" x "+item.quantity+" - "+money(item.price*item.quantity)+"\n";
   });
 
-  message+="%0ATotal: "+encodeURIComponent(money(total));
-  message+="%0A%0APlease guide me through completing my order.";
+  message+="\nTotal: "+money(total);
+  message+="\n\nPlease guide me through completing my order.";
 
-  window.open("https://wa.me/256740176319?text="+message,"_blank");
+  const whatsappUrl="https://wa.me/256740176319?text="+encodeURIComponent(message);
+
+  window.open(whatsappUrl,"_blank");
 }
 
 function showSlide(index){
   currentSlide=(index+showcaseSlides.length)%showcaseSlides.length;
+
   const slide=showcaseSlides[currentSlide];
 
   document.getElementById("showcaseImage").src=slide.image;
@@ -906,8 +1169,13 @@ function showSlide(index){
   });
 }
 
-function nextSlide(){showSlide(currentSlide+1)}
-function previousSlide(){showSlide(currentSlide-1)}
+function nextSlide(){
+  showSlide(currentSlide+1);
+}
+
+function previousSlide(){
+  showSlide(currentSlide-1);
+}
 
 function startShowcase(){
   clearInterval(slideTimer);
@@ -925,7 +1193,9 @@ document.querySelectorAll("#navigation a").forEach(link=>{
 });
 
 document.getElementById("showcaseDots").innerHTML=
-  showcaseSlides.map((slide,i)=>`<span class="${i===0?'active':''}"></span>`).join("");
+  showcaseSlides.map((slide,i)=>
+    `<span class="${i===0?'active':''}"></span>`
+  ).join("");
 
 renderProducts();
 updateCart();
