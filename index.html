@@ -16,26 +16,23 @@
 <style>
 :root{
   --black:#0B0B0B;
-  --dark:#111111;
+  --dark:#111;
   --card:#191919;
-  --card2:#202020;
+  --card2:#222;
   --gold:#F5A623;
   --gold-dark:#D98512;
   --gold-light:#FFC247;
-  --white:#FFFFFF;
+  --white:#fff;
   --muted:#B8B8B8;
-  --border:#ffffff18;
+  --border:#ffffff20;
   --serif:'Playfair Display',serif;
   --sans:'DM Sans',sans-serif;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  font-family:var(--sans);
-  background:var(--black);
-  color:var(--white);
-}
+body{font-family:var(--sans);background:var(--black);color:var(--white)}
+body.modal-open{overflow:hidden}
 button,a{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
@@ -43,634 +40,430 @@ img{display:block;width:100%;object-fit:cover}
 ::selection{background:var(--gold);color:#111}
 
 .top-note{
-  background:var(--gold);
-  color:#111;
-  text-align:center;
-  padding:10px 15px;
-  font-size:10px;
-  letter-spacing:2.5px;
-  font-weight:800;
+  background:linear-gradient(100deg,#D98512,#FFC247,#E28B12);
+  color:#111;text-align:center;padding:10px 15px;
+  font-size:10px;letter-spacing:2.5px;font-weight:800;
 }
 
 header{
-  min-height:84px;
-  padding:0 7%;
-  background:#0B0B0B;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  position:sticky;
-  top:0;
-  z-index:50;
-  border-bottom:1px solid var(--border);
+  min-height:84px;padding:0 7%;background:#0B0B0B;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border);
 }
 
 .logo{
-  font-family:var(--serif);
-  font-size:31px;
-  letter-spacing:5px;
-  color:var(--gold);
-  line-height:1;
+  font-family:var(--serif);font-size:31px;letter-spacing:5px;
+  color:var(--gold-light);line-height:1;
 }
 .logo small{
-  display:block;
-  color:#ddd;
-  font-family:var(--sans);
-  font-size:8px;
-  letter-spacing:3px;
-  text-align:center;
-  margin-top:7px;
+  display:block;color:#ddd;font-family:var(--sans);
+  font-size:8px;letter-spacing:3px;text-align:center;margin-top:7px;
 }
 
 nav{display:flex;gap:30px;align-items:center}
-nav a{
-  color:#ddd;
-  font-size:12px;
-  transition:.25s;
-}
-nav a:hover{color:var(--gold)}
+nav a{color:#ddd;font-size:12px;transition:.25s}
+nav a:hover{color:var(--gold-light);text-shadow:0 0 12px #F5A62390}
 
 .header-actions{display:flex;align-items:center;gap:13px}
-
 .cart-button{
-  background:#171717;
-  border:1px solid #ffffff35;
-  color:white;
-  padding:12px 17px;
-  border-radius:30px;
-  font-size:12px;
-  transition:.25s;
+  background:#171717;border:1px solid #ffffff35;color:white;
+  padding:12px 17px;border-radius:30px;font-size:12px;transition:.25s;
 }
-.cart-button i{color:var(--gold);margin-right:7px}
-.cart-button:hover{border-color:var(--gold)}
-.cart-count{
-  color:var(--gold-light);
-  font-weight:800;
-  margin-left:5px;
+.cart-button i{color:var(--gold-light);margin-right:7px}
+.cart-button:hover{
+  border-color:var(--gold);box-shadow:0 0 17px #F5A62355;
 }
+.cart-count{color:var(--gold-light);font-weight:800;margin-left:5px}
 
 .gold-button{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  background:linear-gradient(135deg,#FFC247,#E28B12);
-  color:#0B0B0B;
-  border:1px solid var(--gold);
-  padding:14px 24px;
-  border-radius:30px;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1.2px;
-  text-transform:uppercase;
-  transition:.3s;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  background:linear-gradient(135deg,#FFE08A 0%,#F5B735 35%,#E28B12 70%,#C87516 100%);
+  color:#0B0B0B;border:1px solid #FFD36B;padding:14px 24px;
+  border-radius:30px;font-size:10px;font-weight:800;letter-spacing:1.2px;
+  text-transform:uppercase;transition:.3s;
+  box-shadow:0 0 12px #F5A62335;
 }
 .gold-button:hover{
-  background:linear-gradient(135deg,#FFD16B,#D98512);
   transform:translateY(-3px);
-  box-shadow:0 8px 25px #F5A62335;
+  box-shadow:0 0 12px #FFC247,0 0 28px #F5A62385;
+  filter:brightness(1.08);
 }
 
-.menu-toggle{
-  display:none;
-  background:none;
-  border:0;
-  color:white;
-  font-size:23px;
-}
+.menu-toggle{display:none;background:none;border:0;color:white;font-size:23px}
 
 .hero{
   min-height:650px;
   background:
     linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.65) 48%,rgba(0,0,0,.12)),
     url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=2000&q=90') center/cover;
-  display:flex;
-  align-items:center;
-  padding:85px 9%;
+  display:flex;align-items:center;padding:85px 9%;
 }
-
 .hero-content{max-width:610px}
-
 .eyebrow{
-  color:var(--gold-light);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:4px;
-  margin-bottom:20px;
+  color:var(--gold-light);font-size:10px;font-weight:800;
+  letter-spacing:4px;margin-bottom:20px;
 }
-
 .hero h1{
-  font-family:var(--serif);
-  font-size:clamp(49px,7vw,86px);
-  line-height:1.08;
-  font-weight:500;
-  margin-bottom:23px;
+  font-family:var(--serif);font-size:clamp(49px,7vw,86px);
+  line-height:1.08;font-weight:500;margin-bottom:23px;
 }
 .hero h1 span{color:var(--gold-light);font-style:italic}
-
 .hero p{
-  color:#dedede;
-  font-size:14px;
-  line-height:2;
-  max-width:450px;
-  margin-bottom:32px;
+  color:#dedede;font-size:14px;line-height:2;
+  max-width:450px;margin-bottom:32px;
 }
-
 .hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
-
 .outline-button{
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  border:1px solid #ffffff80;
-  background:#1118;
-  color:white;
-  padding:14px 23px;
-  border-radius:30px;
-  font-size:10px;
-  letter-spacing:1px;
-  text-transform:uppercase;
-  transition:.25s;
+  display:inline-flex;align-items:center;gap:9px;
+  border:1px solid #ffffff80;background:#1118;color:white;
+  padding:14px 23px;border-radius:30px;font-size:10px;
+  letter-spacing:1px;text-transform:uppercase;transition:.25s;
 }
-.outline-button:hover{border-color:var(--gold);color:var(--gold)}
+.outline-button:hover{
+  border-color:var(--gold);color:var(--gold-light);
+  box-shadow:0 0 18px #F5A62350;
+}
 
 .section{padding:90px 7%}
-
 .section-heading{text-align:center;margin-bottom:45px}
 .section-heading .eyebrow{margin-bottom:13px}
 .section-heading h2{
-  font-family:var(--serif);
-  font-size:clamp(32px,4vw,49px);
-  font-weight:500;
+  font-family:var(--serif);font-size:clamp(32px,4vw,49px);font-weight:500;
 }
-.section-heading p{
-  color:var(--muted);
-  margin-top:13px;
-  font-size:13px;
-  line-height:1.9;
-}
+.section-heading p{color:var(--muted);margin-top:13px;font-size:13px;line-height:1.9}
 
 .showcase-section{background:#111}
-
 .showcase{
-  max-width:1150px;
-  height:450px;
-  margin:auto;
-  position:relative;
-  overflow:hidden;
-  background:#191919;
-  border-radius:22px;
-  border:1px solid #ffffff18;
-  box-shadow:0 20px 60px #0008;
+  max-width:1150px;height:450px;margin:auto;position:relative;
+  overflow:hidden;background:#191919;border-radius:22px;
+  border:1px solid #ffffff18;box-shadow:0 20px 60px #0008;
 }
-
-.showcase-image{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-}
+.showcase-image{position:absolute;inset:0;width:100%;height:100%}
 .showcase-image::after{
-  content:"";
-  position:absolute;
-  inset:0;
+  content:"";position:absolute;inset:0;
   background:linear-gradient(90deg,rgba(0,0,0,.93),rgba(0,0,0,.58),rgba(0,0,0,.08));
 }
-.showcase-image img{
-  height:100%;
-  width:100%;
-  transition:opacity .35s;
-}
-
+.showcase-image img{height:100%;width:100%;transition:opacity .35s}
 .showcase-content{
-  position:absolute;
-  z-index:2;
-  left:7%;
-  top:50%;
-  transform:translateY(-50%);
-  max-width:450px;
+  position:absolute;z-index:2;left:7%;top:50%;
+  transform:translateY(-50%);max-width:450px;
 }
 .showcase-content h3{
-  font-family:var(--serif);
-  font-size:clamp(35px,5vw,59px);
-  font-weight:500;
-  margin-bottom:15px;
+  font-family:var(--serif);font-size:clamp(35px,5vw,59px);
+  font-weight:500;margin-bottom:15px;
 }
-.showcase-content p{
-  color:#ddd;
-  font-size:13px;
-  line-height:1.9;
-  margin-bottom:25px;
-}
-
+.showcase-content p{color:#ddd;font-size:13px;line-height:1.9;margin-bottom:25px}
 .showcase-controls{
-  position:absolute;
-  z-index:3;
-  right:27px;
-  bottom:25px;
-  display:flex;
-  align-items:center;
-  gap:9px;
+  position:absolute;z-index:3;right:27px;bottom:25px;
+  display:flex;align-items:center;gap:9px;
 }
 .showcase-controls button{
-  background:#111b;
-  color:white;
-  border:1px solid #ffffff65;
-  border-radius:50%;
-  width:39px;
-  height:39px;
-  transition:.2s;
+  background:#111b;color:white;border:1px solid #ffffff65;
+  border-radius:50%;width:39px;height:39px;transition:.2s;
 }
 .showcase-controls button:hover{
-  background:var(--gold);
-  color:#111;
+  background:var(--gold);color:#111;box-shadow:0 0 18px #F5A623;
 }
 .showcase-dots{display:flex;gap:7px;margin-right:10px}
-.showcase-dots span{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#ffffff65;
-}
-.showcase-dots span.active{background:var(--gold)}
+.showcase-dots span{width:7px;height:7px;border-radius:50%;background:#ffffff65}
+.showcase-dots span.active{background:var(--gold-light);box-shadow:0 0 9px var(--gold)}
 
-.category-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:20px;
-}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .category-card{
-  position:relative;
-  height:235px;
-  overflow:hidden;
-  cursor:pointer;
-  background:#191919;
-  border-radius:18px;
-  border:1px solid #ffffff15;
+  position:relative;height:235px;overflow:hidden;cursor:pointer;
+  background:#191919;border-radius:18px;border:1px solid #ffffff15;
+  transition:.3s;
 }
-.category-card img{
-  height:100%;
-  transition:transform .6s;
+.category-card img{height:100%;transition:transform .6s}
+.category-card:hover{
+  border-color:var(--gold);
+  box-shadow:0 0 10px #F5A62355,0 0 28px #F5A62325;
+  transform:translateY(-5px);
 }
 .category-card:hover img{transform:scale(1.09)}
 .category-card::after{
-  content:"";
-  position:absolute;
-  inset:0;
+  content:"";position:absolute;inset:0;
   background:linear-gradient(0deg,rgba(0,0,0,.92),transparent 80%);
 }
 .category-card h3{
-  position:absolute;
-  z-index:2;
-  bottom:21px;
-  left:20px;
-  color:white;
-  font-family:var(--serif);
-  font-size:21px;
-  font-weight:500;
+  position:absolute;z-index:2;bottom:21px;left:20px;
+  color:white;font-family:var(--serif);font-size:21px;font-weight:500;
 }
 .category-card h3 span{
-  display:block;
-  color:var(--gold-light);
-  font:9px var(--sans);
-  letter-spacing:2px;
-  margin-top:8px;
+  display:block;color:var(--gold-light);font:9px var(--sans);
+  letter-spacing:2px;margin-top:8px;
 }
 
 .menu-section{background:#111}
-
 .filter-row{
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:38px;
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:38px;
 }
 .filter-button{
-  border:1px solid #ffffff28;
-  background:#191919;
-  padding:11px 19px;
-  border-radius:30px;
-  font-size:11px;
-  color:#ddd;
-  transition:.25s;
+  border:1px solid #ffffff28;background:#191919;padding:11px 19px;
+  border-radius:30px;font-size:11px;color:#ddd;transition:.25s;
 }
 .filter-button.active,.filter-button:hover{
-  background:var(--gold);
-  color:#111;
-  border-color:var(--gold);
-  font-weight:700;
+  background:linear-gradient(135deg,#FFC247,#E28B12);
+  color:#111;border-color:var(--gold);font-weight:700;
+  box-shadow:0 0 15px #F5A62350;
 }
 
-.product-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
-}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
 .product-card{
-  background:#191919;
-  overflow:hidden;
-  border-radius:19px;
-  border:1px solid #ffffff16;
-  transition:transform .3s,border-color .3s,box-shadow .3s;
+  background:linear-gradient(145deg,#202020,#151515);
+  overflow:hidden;border-radius:20px;border:1px solid #ffffff16;
+  transition:transform .35s,border-color .35s,box-shadow .35s;
+  cursor:pointer;position:relative;
 }
 .product-card:hover{
-  transform:translateY(-7px);
-  border-color:#F5A62370;
-  box-shadow:0 17px 40px #0008;
+  transform:translateY(-8px);
+  border-color:#F5A623;
+  box-shadow:0 0 9px #F5A62355,0 0 28px #F5A62325,0 20px 40px #0009;
 }
-.product-image{
-  height:250px;
-  position:relative;
-  overflow:hidden;
-  background:#222;
+.product-image{height:250px;position:relative;overflow:hidden;background:#222}
+.product-image img{height:100%;transition:transform .6s}
+.product-card:hover .product-image img{transform:scale(1.08)}
+.product-image::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,#0005,transparent 45%);
+  pointer-events:none;
 }
-.product-image img{
-  height:100%;
-  transition:transform .5s;
-}
-.product-card:hover .product-image img{transform:scale(1.07)}
-
 .product-tag{
-  position:absolute;
-  top:15px;
-  left:15px;
-  background:var(--gold);
-  color:#111;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:1px;
-  padding:9px 12px;
-  border-radius:20px;
+  position:absolute;z-index:2;top:15px;left:15px;
+  background:linear-gradient(135deg,#FFE08A,#E28B12);
+  color:#111;font-size:9px;font-weight:800;letter-spacing:1px;
+  padding:9px 12px;border-radius:20px;
 }
+.view-details{
+  position:absolute;z-index:3;right:14px;bottom:14px;
+  color:white;background:#111c;border:1px solid #ffffff65;
+  padding:9px 13px;border-radius:25px;font-size:10px;
+  opacity:0;transform:translateY(8px);transition:.25s;
+}
+.product-card:hover .view-details{opacity:1;transform:translateY(0)}
 .product-info{padding:23px}
 .product-info h3{
-  font-family:var(--serif);
-  font-size:23px;
-  font-weight:500;
-  margin-bottom:9px;
-  color:#fff;
+  font-family:var(--serif);font-size:23px;font-weight:500;
+  margin-bottom:9px;color:#fff;
 }
-.product-info p{
-  color:#aaa;
-  font-size:12px;
-  line-height:1.8;
-  min-height:42px;
-}
+.product-info p{color:#aaa;font-size:12px;line-height:1.8;min-height:42px}
 .product-bottom{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-top:20px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-top:20px;
 }
-.price{
-  font-size:15px;
-  font-weight:800;
-  color:var(--gold-light);
-}
+.price{font-size:15px;font-weight:800;color:var(--gold-light)}
 .add-button{
-  background:var(--gold);
-  color:#111;
-  border:1px solid var(--gold);
-  padding:12px 15px;
-  border-radius:25px;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.6px;
-  transition:.2s;
+  background:linear-gradient(135deg,#FFC247,#E28B12);
+  color:#111;border:1px solid var(--gold);padding:12px 15px;
+  border-radius:25px;font-size:10px;font-weight:800;
+  letter-spacing:.6px;transition:.25s;
 }
 .add-button:hover{
-  background:transparent;
-  color:var(--gold);
+  box-shadow:0 0 10px #FFC247,0 0 22px #F5A62380;
+  transform:translateY(-2px);
 }
 
 .campaign{
-  background:#171717;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  min-height:390px;
+  background:#171717;display:grid;grid-template-columns:1fr 1fr;min-height:390px;
 }
 .campaign-image{min-height:350px;overflow:hidden}
 .campaign-image img{height:100%}
 .campaign-content{
-  padding:65px 12%;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:flex-start;
+  padding:65px 12%;display:flex;flex-direction:column;
+  justify-content:center;align-items:flex-start;
 }
 .campaign-content h2{
-  font-family:var(--serif);
-  font-size:clamp(34px,4vw,51px);
-  font-weight:500;
-  margin:12px 0;
+  font-family:var(--serif);font-size:clamp(34px,4vw,51px);
+  font-weight:500;margin:12px 0;
 }
-.campaign-content p{
-  color:#bbb;
-  font-size:13px;
-  line-height:1.9;
-  margin-bottom:25px;
-}
+.campaign-content p{color:#bbb;font-size:13px;line-height:1.9;margin-bottom:25px}
 
-.experience{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:60px;
-  align-items:center;
-}
+.experience{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .experience img{
-  height:430px;
-  border-radius:22px;
-  border:1px solid #ffffff20;
+  height:430px;border-radius:22px;border:1px solid #ffffff20;
 }
 .experience h2{
-  font-family:var(--serif);
-  font-size:clamp(34px,4vw,49px);
-  font-weight:500;
-  margin:14px 0 20px;
+  font-family:var(--serif);font-size:clamp(34px,4vw,49px);
+  font-weight:500;margin:14px 0 20px;
 }
-.experience p{
-  color:#bbb;
-  font-size:13px;
-  line-height:2;
-  margin-bottom:26px;
-}
+.experience p{color:#bbb;font-size:13px;line-height:2;margin-bottom:26px}
 
 .contact-strip{
-  background:#171717;
-  border-top:1px solid #ffffff15;
-  border-bottom:1px solid #ffffff15;
-  text-align:center;
-  padding:75px 20px;
+  background:#171717;border-top:1px solid #ffffff15;
+  border-bottom:1px solid #ffffff15;text-align:center;padding:75px 20px;
 }
 .contact-strip h2{
-  font-family:var(--serif);
-  font-size:38px;
-  font-weight:500;
-  margin-bottom:13px;
+  font-family:var(--serif);font-size:38px;font-weight:500;margin-bottom:13px;
 }
-.contact-strip p{
-  font-size:13px;
-  color:#aaa;
-  line-height:1.8;
-}
-.contact-links{
-  display:flex;
-  justify-content:center;
-  gap:14px;
-  flex-wrap:wrap;
-  margin-top:27px;
-}
+.contact-strip p{font-size:13px;color:#aaa;line-height:1.8}
+.contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:27px}
 .contact-links a{
-  color:var(--gold-light);
-  background:#222;
-  border:1px solid #ffffff20;
-  padding:13px 18px;
-  border-radius:30px;
-  font-size:12px;
-  transition:.2s;
+  color:var(--gold-light);background:#222;border:1px solid #ffffff20;
+  padding:13px 18px;border-radius:30px;font-size:12px;transition:.2s;
 }
 .contact-links a i{margin-right:8px}
 .contact-links a:hover{
-  background:var(--gold);
-  color:#111;
+  background:var(--gold);color:#111;box-shadow:0 0 18px #F5A62370;
 }
 
-footer{
-  background:#080808;
-  padding:58px 7% 25px;
-}
+footer{background:#080808;padding:58px 7% 25px}
 .footer-main{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:40px;
-  padding-bottom:42px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;
+  gap:40px;padding-bottom:42px;
 }
 .footer-brand p{
-  color:#999;
-  font-size:12px;
-  line-height:1.9;
-  max-width:280px;
-  margin-top:19px;
+  color:#999;font-size:12px;line-height:1.9;
+  max-width:280px;margin-top:19px;
 }
-.footer-column h4{
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:2px;
-  margin-bottom:19px;
-}
+.footer-column h4{color:var(--gold);font-size:10px;letter-spacing:2px;margin-bottom:19px}
 .footer-column a{
-  display:block;
-  color:#aaa;
-  font-size:12px;
-  margin:13px 0;
-  transition:.2s;
+  display:block;color:#aaa;font-size:12px;margin:13px 0;transition:.2s;
 }
-.footer-column a i{
-  color:var(--gold);
-  width:18px;
-}
+.footer-column a i{color:var(--gold);width:18px}
 .footer-column a:hover{color:var(--gold)}
 .copyright{
-  border-top:1px solid #ffffff20;
-  padding-top:22px;
-  color:#777;
-  font-size:10px;
-  text-align:center;
+  border-top:1px solid #ffffff20;padding-top:22px;
+  color:#777;font-size:10px;text-align:center;
 }
 
+/* CART */
 .cart-panel{
-  position:fixed;
-  z-index:100;
-  right:-450px;
-  top:0;
-  width:min(420px,100%);
-  height:100vh;
-  background:#151515;
-  color:white;
-  border-left:1px solid #ffffff20;
-  box-shadow:-10px 0 40px #0008;
-  padding:26px;
-  transition:right .35s;
-  overflow-y:auto;
+  position:fixed;z-index:110;right:-450px;top:0;width:min(420px,100%);
+  height:100vh;background:#151515;color:white;border-left:1px solid #ffffff20;
+  box-shadow:-10px 0 40px #0008;padding:26px;transition:right .35s;overflow-y:auto;
 }
 .cart-panel.open{right:0}
 .cart-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding-bottom:21px;
-  border-bottom:1px solid #ffffff20;
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:21px;border-bottom:1px solid #ffffff20;
 }
-.cart-head h2{
-  font-family:var(--serif);
-  font-size:27px;
-}
+.cart-head h2{font-family:var(--serif);font-size:27px}
 .close-cart{
-  border:0;
-  background:#222;
-  color:white;
-  border-radius:50%;
-  width:38px;
-  height:38px;
-  font-size:20px;
+  border:0;background:#222;color:white;border-radius:50%;
+  width:38px;height:38px;font-size:20px;
 }
 .cart-items{padding:16px 0}
 .cart-item{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:14px 0;
-  border-bottom:1px solid #ffffff18;
-  font-size:12px;
-  line-height:1.8;
+  display:flex;align-items:center;gap:12px;padding:14px 0;
+  border-bottom:1px solid #ffffff18;font-size:12px;line-height:1.8;
 }
 .cart-item img{
-  width:67px;
-  height:67px;
-  border-radius:12px;
-  flex-shrink:0;
+  width:67px;height:67px;border-radius:12px;flex-shrink:0;
   border:1px solid #ffffff25;
 }
 .cart-item-info{flex:1;min-width:0}
 .cart-item strong{color:#fff}
-.cart-item button{
-  border:0;
-  background:none;
-  color:#e4a18f;
-  font-size:10px;
-  font-weight:700;
+.cart-item-actions{display:flex;align-items:center;gap:8px;margin-top:6px}
+.cart-item-actions button{
+  border:1px solid #ffffff30;background:#252525;color:var(--gold-light);
+  width:25px;height:25px;border-radius:50%;
+}
+.cart-item-actions .remove-item{
+  border:0;background:none;color:#e4a18f;width:auto;
+  border-radius:0;font-size:10px;margin-left:5px;
 }
 .cart-total{
-  display:flex;
-  justify-content:space-between;
-  padding:22px 0;
-  font-weight:800;
-  border-top:1px solid #ffffff20;
+  display:flex;justify-content:space-between;padding:22px 0;
+  font-weight:800;border-top:1px solid #ffffff20;
 }
 .cart-total span:last-child{color:var(--gold-light)}
-.cart-empty{
-  color:#aaa;
-  font-size:13px;
-  padding:25px 0;
-  line-height:1.8;
-}
-.cart-note{
-  color:#999;
-  font-size:11px;
-  line-height:1.7;
-  margin:0 0 15px;
-}
+.cart-empty{color:#aaa;font-size:13px;padding:25px 0;line-height:1.8}
+.cart-note{color:#999;font-size:11px;line-height:1.7;margin:0 0 15px}
 .overlay{
-  position:fixed;
-  inset:0;
-  background:#000b;
-  z-index:90;
-  display:none;
+  position:fixed;inset:0;background:#000c;z-index:100;display:none;
 }
 .overlay.show{display:block}
+
+/* PRODUCT DETAILS POPUP */
+.product-modal-overlay{
+  position:fixed;inset:0;z-index:130;background:#000d;
+  display:none;align-items:center;justify-content:center;
+  padding:20px;backdrop-filter:blur(7px);
+}
+.product-modal-overlay.show{display:flex}
+.product-modal{
+  width:min(900px,100%);max-height:92vh;overflow-y:auto;
+  background:linear-gradient(145deg,#222,#111);
+  border:1px solid #DFA33370;border-radius:22px;
+  box-shadow:0 0 15px #F5A62345,0 0 55px #F5A62325,0 25px 80px #000;
+  position:relative;animation:modalIn .3s ease;
+}
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(20px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.modal-close{
+  position:absolute;z-index:5;right:15px;top:15px;
+  width:42px;height:42px;border:1px solid #ffffff50;
+  background:#111d;color:white;border-radius:50%;font-size:18px;
+  transition:.2s;
+}
+.modal-close:hover{
+  color:#111;background:var(--gold-light);
+  box-shadow:0 0 15px #F5A623;
+}
+.modal-main{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+}
+.modal-photo{min-height:410px;position:relative;background:#191919}
+.modal-photo img{height:100%;min-height:410px;position:absolute;inset:0}
+.modal-details{padding:48px 35px 35px;display:flex;flex-direction:column;justify-content:center}
+.modal-category{
+  color:var(--gold-light);font-size:10px;font-weight:800;
+  letter-spacing:2px;margin-bottom:13px;
+}
+.modal-details h2{
+  font-family:var(--serif);font-size:clamp(28px,4vw,42px);
+  font-weight:500;margin-bottom:14px;
+}
+.modal-description{color:#bbb;font-size:13px;line-height:1.9;margin-bottom:22px}
+.modal-price{font-size:23px;color:var(--gold-light);font-weight:800;margin-bottom:23px}
+.quantity-label{font-size:11px;color:#bbb;letter-spacing:1px;margin-bottom:10px}
+.quantity-control{
+  display:flex;align-items:center;gap:18px;margin-bottom:22px;
+}
+.quantity-control button{
+  width:39px;height:39px;border-radius:50%;border:1px solid #DFA33390;
+  color:var(--gold-light);background:#242424;font-size:17px;transition:.2s;
+}
+.quantity-control button:hover{
+  background:var(--gold);color:#111;box-shadow:0 0 13px #F5A623;
+}
+.quantity-control span{font-size:17px;font-weight:800;min-width:18px;text-align:center}
+.modal-add{width:100%;padding:16px}
+.related-section{padding:27px 30px 32px;border-top:1px solid #ffffff18}
+.related-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin-bottom:18px;
+}
+.related-heading h3{font-family:var(--serif);font-size:23px;font-weight:500}
+.related-heading span{color:var(--gold-light);font-size:10px;letter-spacing:1px}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.related-card{
+  border:1px solid #ffffff18;border-radius:13px;overflow:hidden;
+  background:#191919;cursor:pointer;transition:.25s;
+}
+.related-card:hover{
+  border-color:var(--gold);transform:translateY(-4px);
+  box-shadow:0 0 15px #F5A62345;
+}
+.related-card img{height:105px}
+.related-card-info{padding:11px}
+.related-card h4{
+  font-family:var(--serif);font-size:15px;font-weight:500;margin-bottom:6px;
+}
+.related-card p{font-size:11px;color:var(--gold-light);font-weight:700}
+.no-related{color:#999;font-size:12px;line-height:1.8}
+
+.toast{
+  position:fixed;z-index:200;bottom:25px;left:50%;
+  transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:linear-gradient(135deg,#FFE08A,#E28B12);
+  color:#111;padding:13px 22px;border-radius:30px;
+  font-size:12px;font-weight:800;box-shadow:0 0 22px #F5A62375;
+  transition:.3s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:950px){
   header{padding:0 5%}
@@ -684,16 +477,9 @@ footer{
   .logo{font-size:25px}
   .menu-toggle{display:block}
   nav{
-    display:none;
-    position:absolute;
-    top:73px;
-    left:0;
-    right:0;
-    background:#111;
-    padding:25px 7%;
-    flex-direction:column;
-    align-items:flex-start;
-    border-top:1px solid #ffffff20;
+    display:none;position:absolute;top:73px;left:0;right:0;
+    background:#111;padding:25px 7%;flex-direction:column;
+    align-items:flex-start;border-top:1px solid #ffffff20;
   }
   nav.open{display:flex}
   nav a{font-size:14px}
@@ -713,6 +499,7 @@ footer{
   .product-grid{grid-template-columns:1fr;gap:21px}
   .product-card{border-radius:17px}
   .product-image{height:260px}
+  .view-details{opacity:1;transform:none}
   .campaign{grid-template-columns:1fr}
   .campaign-image{height:260px;min-height:0}
   .campaign-content{padding:48px 8%}
@@ -721,6 +508,31 @@ footer{
   .contact-strip h2{font-size:31px}
   .contact-links{gap:10px}
   .footer-main{gap:35px}
+  .product-modal-overlay{padding:10px}
+  .product-modal{max-height:94vh;border-radius:17px}
+  .modal-main{grid-template-columns:1fr}
+  .modal-photo{min-height:240px;height:240px}
+  .modal-photo img{min-height:240px;height:240px}
+  .modal-details{padding:25px 22px}
+  .modal-details h2{font-size:30px}
+  .modal-price{margin-bottom:16px}
+  .quantity-control{margin-bottom:17px}
+  .related-section{padding:22px 17px}
+  .related-heading h3{font-size:20px}
+  .related-grid{grid-template-columns:repeat(2,1fr)}
+  .related-card img{height:100px}
+}
+@media(max-width:380px){
+  .related-grid{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:44px}
+  .product-bottom{align-items:flex-start;flex-direction:column}
+  .add-button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
@@ -748,7 +560,6 @@ footer{
       <i class="fa-solid fa-bag-shopping"></i>
       CART <span class="cart-count" id="cartCount">0</span>
     </button>
-
     <a href="#menu" class="gold-button">
       <i class="fa-solid fa-utensils"></i> Order Now
     </a>
@@ -766,14 +577,9 @@ footer{
     <div class="eyebrow">THE VILION EXPERIENCE</div>
     <h1>A Taste of <span>Excellence.</span></h1>
     <p>Discover exceptional flavours, beautifully prepared and thoughtfully presented. Every visit is an invitation to enjoy something special.</p>
-
     <div class="hero-buttons">
-      <a href="#menu" class="gold-button">
-        Explore Our Menu <i class="fa-solid fa-arrow-right"></i>
-      </a>
-      <a href="#showcase" class="outline-button">
-        <i class="fa-solid fa-play"></i> Discover Vilion
-      </a>
+      <a href="#menu" class="gold-button">Explore Our Menu <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#showcase" class="outline-button"><i class="fa-solid fa-play"></i> Discover Vilion</a>
     </div>
   </div>
 </section>
@@ -787,28 +593,18 @@ footer{
 
   <div class="showcase">
     <div class="showcase-image">
-      <img id="showcaseImage"
-        src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1500&q=90"
-        alt="Vilion featured burger">
+      <img id="showcaseImage" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1500&q=90" alt="Featured burger">
     </div>
-
     <div class="showcase-content">
       <div class="eyebrow" id="showcaseLabel">VILION SIGNATURE</div>
       <h3 id="showcaseTitle">The Perfect Burger</h3>
       <p id="showcaseDescription">A deliciously prepared favourite, made for those who appreciate exceptional flavour.</p>
-      <a href="#menu" class="gold-button">
-        Explore This Favourite <i class="fa-solid fa-arrow-right"></i>
-      </a>
+      <a href="#menu" class="gold-button">Explore This Favourite <i class="fa-solid fa-arrow-right"></i></a>
     </div>
-
     <div class="showcase-controls">
       <div class="showcase-dots" id="showcaseDots"></div>
-      <button onclick="previousSlide()" aria-label="Previous slide">
-        <i class="fa-solid fa-chevron-left"></i>
-      </button>
-      <button onclick="nextSlide()" aria-label="Next slide">
-        <i class="fa-solid fa-chevron-right"></i>
-      </button>
+      <button onclick="previousSlide()" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+      <button onclick="nextSlide()" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
     </div>
   </div>
 </section>
@@ -821,27 +617,22 @@ footer{
   </div>
 
   <div class="category-grid">
-
     <div class="category-card" onclick="filterProducts('Fast Foods')">
-      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=90" alt="Burger selection" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=90" alt="Burger" loading="lazy">
       <h3>Fast Foods<span>EXPLORE FAVOURITES</span></h3>
     </div>
-
     <div class="category-card" onclick="filterProducts('Local Foods')">
-      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=90" alt="Food selection" loading="lazy">
+      <img src="https://images.deliveryhero.io/image/global-menu-service/GV_UG/vendor/887495/PRODUCT/41952671228/5c1cf7a8-26fd-4155-b843-b58c406ec49f.jpg" alt="Traditional Ugandan food" loading="lazy">
       <h3>Local & Traditional<span>AUTHENTIC FLAVOURS</span></h3>
     </div>
-
     <div class="category-card" onclick="filterProducts('Main Dishes')">
-      <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=90" alt="Plated main dish" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=90" alt="Grilled chicken" loading="lazy">
       <h3>Main Dishes<span>BEAUTIFULLY PREPARED</span></h3>
     </div>
-
     <div class="category-card" onclick="filterProducts('Drinks')">
       <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=90" alt="Refreshing drinks" loading="lazy">
       <h3>Drinks & Refreshments<span>REFRESH YOUR MOMENT</span></h3>
     </div>
-
   </div>
 </section>
 
@@ -867,28 +658,22 @@ footer{
   <div class="campaign-image">
     <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=90" alt="Freshly prepared pizza" loading="lazy">
   </div>
-
   <div class="campaign-content">
     <div class="eyebrow">EXCLUSIVE EXPERIENCES</div>
     <h2>Something Special Is Always Worth Discovering.</h2>
     <p>Look out for exciting food packages, seasonal promotions and special selections from Vilion.</p>
-    <a href="#menu" class="gold-button">
-      Explore Our Menu <i class="fa-solid fa-arrow-right"></i>
-    </a>
+    <a href="#menu" class="gold-button">Explore Our Menu <i class="fa-solid fa-arrow-right"></i></a>
   </div>
 </section>
 
 <section class="section" id="experience">
   <div class="experience">
     <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=90" alt="Elegant restaurant dining experience" loading="lazy">
-
     <div>
       <div class="eyebrow">MORE THAN A MEAL</div>
       <h2>The Vilion Experience</h2>
       <p>At Vilion, every detail matters. From the flavours we serve to the experience we create, our aim is to make every visit memorable.</p>
-      <a href="#menu" class="gold-button">
-        Discover Our Menu <i class="fa-solid fa-arrow-right"></i>
-      </a>
+      <a href="#menu" class="gold-button">Discover Our Menu <i class="fa-solid fa-arrow-right"></i></a>
     </div>
   </div>
 </section>
@@ -897,17 +682,10 @@ footer{
   <div class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</div>
   <h2>Connect With Vilion</h2>
   <p>For orders and enquiries, reach us through our contact details.</p>
-
   <div class="contact-links">
-    <a href="tel:0740176319">
-      <i class="fa-solid fa-phone"></i> Call: 0740176319
-    </a>
-    <a href="https://wa.me/256740176319" target="_blank" rel="noopener">
-      <i class="fa-brands fa-whatsapp"></i> WhatsApp Us
-    </a>
-    <a href="mailto:danielkitibwa3@gmail.com">
-      <i class="fa-solid fa-envelope"></i> Email Vilion
-    </a>
+    <a href="tel:0740176319"><i class="fa-solid fa-phone"></i> Call: 0740176319</a>
+    <a href="https://wa.me/256740176319" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+    <a href="mailto:danielkitibwa3@gmail.com"><i class="fa-solid fa-envelope"></i> Email Vilion</a>
   </div>
 </section>
 
@@ -919,7 +697,6 @@ footer{
       <a href="#home" class="logo">VILION<small>FAST FOOD RESTAURANT</small></a>
       <p>A taste of excellence. Discover exceptional flavours and a dining experience worth remembering.</p>
     </div>
-
     <div class="footer-column">
       <h4>EXPLORE</h4>
       <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
@@ -927,7 +704,6 @@ footer{
       <a href="#showcase"><i class="fa-solid fa-star"></i> Discover</a>
       <a href="#experience"><i class="fa-solid fa-book-open"></i> Our Story</a>
     </div>
-
     <div class="footer-column">
       <h4>CONTACT</h4>
       <a href="tel:0740176319"><i class="fa-solid fa-phone"></i> 0740176319</a>
@@ -935,37 +711,71 @@ footer{
       <a href="https://wa.me/256740176319" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
     </div>
   </div>
-
   <div class="copyright">© 2026 VILION FAST FOOD RESTAURANT. ALL RIGHTS RESERVED.</div>
 </footer>
 
+<!-- CART OVERLAY AND PANEL -->
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
 
 <aside class="cart-panel" id="cartPanel">
   <div class="cart-head">
     <h2><i class="fa-solid fa-bag-shopping" style="color:var(--gold)"></i> Your Selection</h2>
-    <button class="close-cart" onclick="closeCart()" aria-label="Close cart">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
+    <button class="close-cart" onclick="closeCart()" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
   </div>
-
   <div class="cart-items" id="cartItems">
     <p class="cart-empty">Your cart is waiting for something delicious.</p>
   </div>
-
   <div class="cart-total">
     <span>Total</span>
     <span id="cartTotal">UGX 0</span>
   </div>
-
-  <p class="cart-note">
-    Your order message includes food names, quantities, prices and photo links.
-  </p>
-
+  <p class="cart-note">Your order message includes food names, quantities, prices and photo links.</p>
   <button class="gold-button" style="width:100%" onclick="checkout()">
     <i class="fa-brands fa-whatsapp"></i> Order Through WhatsApp
   </button>
 </aside>
+
+<!-- PRODUCT DETAILS POPUP -->
+<div class="product-modal-overlay" id="productModalOverlay" onclick="handleModalBackdrop(event)">
+  <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+    <button class="modal-close" onclick="closeProductModal()" aria-label="Close product details">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="modal-main">
+      <div class="modal-photo">
+        <img id="modalImage" src="" alt="">
+      </div>
+      <div class="modal-details">
+        <div class="modal-category" id="modalCategory"></div>
+        <h2 id="modalProductName"></h2>
+        <p class="modal-description" id="modalDescription"></p>
+        <div class="modal-price" id="modalPrice"></div>
+
+        <div class="quantity-label">SELECT QUANTITY</div>
+        <div class="quantity-control">
+          <button onclick="changeModalQuantity(-1)" aria-label="Decrease quantity"><i class="fa-solid fa-minus"></i></button>
+          <span id="modalQuantity">1</span>
+          <button onclick="changeModalQuantity(1)" aria-label="Increase quantity"><i class="fa-solid fa-plus"></i></button>
+        </div>
+
+        <button class="gold-button modal-add" onclick="addModalProductToCart()">
+          <i class="fa-solid fa-bag-shopping"></i> ADD TO CART
+        </button>
+      </div>
+    </div>
+
+    <div class="related-section">
+      <div class="related-heading">
+        <h3>You May Also Like</h3>
+        <span id="relatedCategory"></span>
+      </div>
+      <div class="related-grid" id="relatedProducts"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const products = [
@@ -973,7 +783,7 @@ const products = [
     id:1,
     name:"The Perfect Burger",
     category:"Fast Foods",
-    description:"A delicious burger layered with fresh toppings.",
+    description:"A delicious burger layered with fresh toppings. A satisfying choice for anyone who loves a classic burger.",
     price:15000,
     image:"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=90",
     tag:"VILION FAVOURITE"
@@ -982,7 +792,7 @@ const products = [
     id:2,
     name:"Signature Pizza",
     category:"Fast Foods",
-    description:"A beautifully prepared pizza with rich flavours.",
+    description:"A beautifully prepared pizza with a rich topping selection and delicious flavours.",
     price:25000,
     image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=90",
     tag:"SIGNATURE"
@@ -991,7 +801,7 @@ const products = [
     id:3,
     name:"Crispy Chicken",
     category:"Fast Foods",
-    description:"Crispy, flavourful chicken prepared for enjoyment.",
+    description:"Crispy, flavourful chicken prepared for an enjoyable meal.",
     price:18000,
     image:"https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=1000&q=90",
     tag:"POPULAR"
@@ -1000,25 +810,25 @@ const products = [
     id:4,
     name:"Grilled Chicken Meal",
     category:"Main Dishes",
-    description:"A satisfying grilled chicken meal with accompaniments.",
+    description:"A satisfying grilled chicken meal, beautifully presented with accompaniments.",
     price:22000,
     image:"https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=1000&q=90",
     tag:"CHEF'S SELECTION"
   },
   {
     id:5,
-    name:"Fresh Garden Selection",
+    name:"Traditional Ugandan Platter",
     category:"Local Foods",
-    description:"A fresh selection inspired by wholesome ingredients.",
+    description:"A traditional Ugandan food selection featuring local favourites and hearty accompaniments.",
     price:12000,
-    image:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=90",
-    tag:"FRESH SELECTION"
+    image:"https://images.deliveryhero.io/image/global-menu-service/GV_UG/vendor/887495/PRODUCT/41952671228/5c1cf7a8-26fd-4155-b843-b58c406ec49f.jpg",
+    tag:"LOCAL FAVOURITE"
   },
   {
     id:6,
     name:"Refreshing Juice",
     category:"Drinks",
-    description:"A refreshing drink to complement your meal.",
+    description:"A refreshing drink to complement your meal and brighten your day.",
     price:7000,
     image:"https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=1000&q=90",
     tag:"REFRESHING"
@@ -1033,15 +843,15 @@ const showcaseSlides = [
     image:"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1500&q=90"
   },
   {
-    title:"A Taste Worth Sharing",
-    label:"MADE FOR THE MOMENT",
-    description:"Discover beautifully prepared selections made to bring people together.",
-    image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1500&q=90"
+    title:"Traditional Ugandan Flavours",
+    label:"LOCAL FAVOURITES",
+    description:"Discover traditional Ugandan food and the flavours that bring people together.",
+    image:"https://images.deliveryhero.io/image/global-menu-service/GV_UG/vendor/887495/PRODUCT/41952671228/5c1cf7a8-26fd-4155-b843-b58c406ec49f.jpg"
   },
   {
-    title:"The Art of Great Food",
+    title:"The Art of Great Pizza",
     label:"VILION FAVOURITES",
-    description:"Explore exceptional flavours and find your next favourite meal.",
+    description:"Explore a delicious favourite and find your next memorable meal.",
     image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1500&q=90"
   }
 ];
@@ -1049,32 +859,41 @@ const showcaseSlides = [
 let cart=[];
 let currentSlide=0;
 let slideTimer;
+let activeProduct=null;
+let modalQuantity=1;
+let toastTimer;
 
 function money(value){
   return "UGX "+Number(value).toLocaleString("en-US");
 }
 
+/* PRODUCT CARDS */
 function renderProducts(category="All"){
   const grid=document.getElementById("productGrid");
-
   const filtered=category==="All"
     ? products
     : products.filter(p=>p.category===category);
 
+  if(!filtered.length){
+    grid.innerHTML='<p class="cart-empty">No products are currently listed in this category.</p>';
+    return;
+  }
+
   grid.innerHTML=filtered.map(p=>`
-    <article class="product-card">
+    <article class="product-card" onclick="openProductModal(${p.id})" tabindex="0"
+      role="button" aria-label="View ${p.name} details"
+      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductModal(${p.id})}">
       <div class="product-image">
         <img src="${p.image}" alt="${p.name}" loading="lazy">
         <span class="product-tag">${p.tag}</span>
+        <span class="view-details"><i class="fa-solid fa-eye"></i> VIEW DETAILS</span>
       </div>
-
       <div class="product-info">
         <h3>${p.name}</h3>
         <p>${p.description}</p>
-
         <div class="product-bottom">
           <span class="price">${money(p.price)}</span>
-          <button class="add-button" onclick="addToCart(${p.id})">
+          <button class="add-button" onclick="event.stopPropagation();addToCart(${p.id})">
             <i class="fa-solid fa-plus"></i> ADD TO CART
           </button>
         </div>
@@ -1083,30 +902,21 @@ function renderProducts(category="All"){
   `).join("");
 }
 
+/* CATEGORY FILTERS */
 function filterProducts(category,button){
   renderProducts(category);
 
-  document.querySelectorAll(".filter-button").forEach(b=>{
-    b.classList.remove("active");
-  });
+  document.querySelectorAll(".filter-button").forEach(b=>b.classList.remove("active"));
 
   if(button){
     button.classList.add("active");
   }else{
     document.querySelectorAll(".filter-button").forEach(b=>{
-      if(b.textContent.trim()==="All Selections" && category==="All"){
-        b.classList.add("active");
-      }
-      if(b.textContent.trim()==="Fast Foods" && category==="Fast Foods"){
-        b.classList.add("active");
-      }
-      if(b.textContent.trim()==="Local Foods" && category==="Local Foods"){
-        b.classList.add("active");
-      }
-      if(b.textContent.trim()==="Main Dishes" && category==="Main Dishes"){
-        b.classList.add("active");
-      }
-      if(b.textContent.trim()==="Drinks" && category==="Drinks"){
+      const label=b.textContent.trim();
+      if(
+        (category==="All" && label==="All Selections") ||
+        label===category
+      ){
         b.classList.add("active");
       }
     });
@@ -1115,25 +925,116 @@ function filterProducts(category,button){
   document.getElementById("menu").scrollIntoView({behavior:"smooth"});
 }
 
-function addToCart(id){
+/* PRODUCT DETAILS POPUP */
+function openProductModal(id){
+  const product=products.find(p=>p.id===id);
+  if(!product)return;
+
+  activeProduct=product;
+  modalQuantity=1;
+
+  document.getElementById("modalImage").src=product.image;
+  document.getElementById("modalImage").alt=product.name;
+  document.getElementById("modalCategory").textContent=product.category.toUpperCase();
+  document.getElementById("modalProductName").textContent=product.name;
+  document.getElementById("modalDescription").textContent=product.description;
+  document.getElementById("modalPrice").textContent=money(product.price);
+  document.getElementById("modalQuantity").textContent=modalQuantity;
+  document.getElementById("relatedCategory").textContent=product.category.toUpperCase();
+
+  renderRelatedProducts(product);
+
+  document.getElementById("productModalOverlay").classList.add("show");
+  document.body.classList.add("modal-open");
+}
+
+function renderRelatedProducts(product){
+  const container=document.getElementById("relatedProducts");
+
+  const related=products.filter(p=>
+    p.category===product.category && p.id!==product.id
+  );
+
+  if(!related.length){
+    container.innerHTML='<p class="no-related">More selections in this category will appear here as the menu grows.</p>';
+    return;
+  }
+
+  container.innerHTML=related.map(p=>`
+    <div class="related-card" onclick="openProductModal(${p.id})">
+      <img src="${p.image}" alt="${p.name}" loading="lazy">
+      <div class="related-card-info">
+        <h4>${p.name}</h4>
+        <p>${money(p.price)}</p>
+      </div>
+    </div>
+  `).join("");
+}
+
+function changeModalQuantity(change){
+  modalQuantity=Math.max(1,Math.min(99,modalQuantity+change));
+  document.getElementById("modalQuantity").textContent=modalQuantity;
+}
+
+function addModalProductToCart(){
+  if(!activeProduct)return;
+  addQuantityToCart(activeProduct.id,modalQuantity);
+  closeProductModal();
+  openCart();
+  showToast(activeProduct.name+" added to your cart");
+}
+
+function closeProductModal(){
+  document.getElementById("productModalOverlay").classList.remove("show");
+  document.body.classList.remove("modal-open");
+  activeProduct=null;
+}
+
+function handleModalBackdrop(event){
+  if(event.target.id==="productModalOverlay"){
+    closeProductModal();
+  }
+}
+
+/* CART FUNCTIONS */
+function addQuantityToCart(id,quantity){
   const product=products.find(p=>p.id===id);
   if(!product)return;
 
   const existing=cart.find(item=>item.id===id);
 
   if(existing){
-    existing.quantity++;
+    existing.quantity=Math.min(99,existing.quantity+quantity);
   }else{
-    cart.push({...product,quantity:1});
+    cart.push({...product,quantity:Math.min(99,quantity)});
   }
 
   updateCart();
+}
+
+function addToCart(id){
+  addQuantityToCart(id,1);
+  showToast("Added to your cart");
   openCart();
+}
+
+function changeCartQuantity(id,change){
+  const item=cart.find(p=>p.id===id);
+  if(!item)return;
+
+  item.quantity+=change;
+
+  if(item.quantity<=0){
+    cart=cart.filter(p=>p.id!==id);
+  }
+
+  updateCart();
 }
 
 function removeFromCart(id){
   cart=cart.filter(item=>item.id!==id);
   updateCart();
+  showToast("Item removed");
 }
 
 function updateCart(){
@@ -1155,16 +1056,20 @@ function updateCart(){
       <img src="${item.image}" alt="${item.name}">
       <div class="cart-item-info">
         <strong>${item.name}</strong><br>
-        ${item.quantity} × ${money(item.price)}
+        ${money(item.price)} each
+        <div class="cart-item-actions">
+          <button onclick="changeCartQuantity(${item.id},-1)" aria-label="Decrease ${item.name}"><i class="fa-solid fa-minus"></i></button>
+          <strong>${item.quantity}</strong>
+          <button onclick="changeCartQuantity(${item.id},1)" aria-label="Increase ${item.name}"><i class="fa-solid fa-plus"></i></button>
+          <button class="remove-item" onclick="removeFromCart(${item.id})"><i class="fa-solid fa-trash"></i> REMOVE</button>
+        </div>
       </div>
-      <button onclick="removeFromCart(${item.id})">
-        <i class="fa-solid fa-trash"></i> REMOVE
-      </button>
     </div>
   `).join("");
 }
 
 function openCart(){
+  closeProductModal();
   document.getElementById("cartPanel").classList.add("open");
   document.getElementById("overlay").classList.add("show");
 }
@@ -1174,6 +1079,7 @@ function closeCart(){
   document.getElementById("overlay").classList.remove("show");
 }
 
+/* WHATSAPP CHECKOUT */
 function checkout(){
   if(!cart.length){
     alert("Please add a product to your cart first.");
@@ -1181,7 +1087,6 @@ function checkout(){
   }
 
   const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
-
   let message="Hello Vilion, I would like to place an order:\n\n";
 
   cart.forEach(item=>{
@@ -1196,13 +1101,12 @@ function checkout(){
   message+="\n\nPlease guide me through completing my order.";
 
   const whatsappUrl="https://wa.me/256740176319?text="+encodeURIComponent(message);
-
   window.open(whatsappUrl,"_blank");
 }
 
+/* SHOWCASE SLIDER */
 function showSlide(index){
   currentSlide=(index+showcaseSlides.length)%showcaseSlides.length;
-
   const slide=showcaseSlides[currentSlide];
   const image=document.getElementById("showcaseImage");
 
@@ -1223,19 +1127,15 @@ function showSlide(index){
   });
 }
 
-function nextSlide(){
-  showSlide(currentSlide+1);
-}
-
-function previousSlide(){
-  showSlide(currentSlide-1);
-}
+function nextSlide(){showSlide(currentSlide+1)}
+function previousSlide(){showSlide(currentSlide-1)}
 
 function startShowcase(){
   clearInterval(slideTimer);
   slideTimer=setInterval(nextSlide,3000);
 }
 
+/* MOBILE MENU */
 function toggleMenu(){
   document.getElementById("navigation").classList.toggle("open");
 }
@@ -1246,6 +1146,24 @@ document.querySelectorAll("#navigation a").forEach(link=>{
   });
 });
 
+/* NOTIFICATION */
+function showToast(message){
+  const toast=document.getElementById("toast");
+  toast.textContent=message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove("show"),2300);
+}
+
+/* KEYBOARD SUPPORT */
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    closeProductModal();
+    closeCart();
+  }
+});
+
+/* INITIALISE WEBSITE */
 document.getElementById("showcaseDots").innerHTML=
   showcaseSlides.map((slide,i)=>
     `<span class="${i===0?'active':''}"></span>`
