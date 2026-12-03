@@ -1,0 +1,936 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Vilion | A Taste of Excellence</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:#111111;
+  --black-soft:#191919;
+  --gold:#C6A15B;
+  --cream:#F5F0E8;
+  --white:#FFFFFF;
+  --muted:#aaa39a;
+  --serif:'Playfair Display',serif;
+  --sans:'DM Sans',sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--black)}
+button,a{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+
+.top-note{
+  background:var(--gold);
+  color:#171717;
+  text-align:center;
+  padding:9px 15px;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:700;
+}
+
+header{
+  height:82px;
+  padding:0 7%;
+  background:var(--black);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:50;
+  border-bottom:1px solid #ffffff13;
+}
+
+.logo{
+  font-family:var(--serif);
+  font-size:30px;
+  letter-spacing:4px;
+  color:var(--gold);
+}
+.logo small{
+  display:block;
+  color:#eee;
+  font-family:var(--sans);
+  font-size:8px;
+  letter-spacing:4px;
+  text-align:center;
+  margin-top:2px;
+}
+
+nav{display:flex;gap:32px;align-items:center}
+nav a{
+  color:#e6e1d9;
+  font-size:12px;
+  transition:.25s;
+}
+nav a:hover{color:var(--gold)}
+
+.header-actions{display:flex;align-items:center;gap:17px}
+.cart-button{
+  background:transparent;
+  border:1px solid #ffffff45;
+  color:white;
+  padding:11px 15px;
+  border-radius:2px;
+  font-size:12px;
+}
+.cart-count{color:var(--gold);font-weight:700;margin-left:5px}
+.gold-button{
+  background:var(--gold);
+  color:#171717;
+  border:1px solid var(--gold);
+  padding:14px 23px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  transition:.25s;
+}
+.gold-button:hover{background:#d8b875;transform:translateY(-2px)}
+.menu-toggle{display:none;background:none;border:0;color:white;font-size:25px}
+
+.hero{
+  min-height:620px;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.91),rgba(0,0,0,.62) 48%,rgba(0,0,0,.08)),
+    url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=2000&q=90') center/cover;
+  display:flex;
+  align-items:center;
+  padding:80px 9%;
+  color:white;
+}
+
+.hero-content{max-width:590px}
+.eyebrow{
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:4px;
+  margin-bottom:22px;
+}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(48px,7vw,83px);
+  line-height:1.08;
+  font-weight:500;
+  margin-bottom:22px;
+}
+.hero h1 span{color:var(--gold);font-style:italic}
+.hero p{
+  color:#e0ddd8;
+  font-size:15px;
+  line-height:1.9;
+  max-width:440px;
+  margin-bottom:32px;
+}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
+.outline-button{
+  border:1px solid #ffffff8a;
+  background:transparent;
+  color:white;
+  padding:14px 23px;
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.outline-button:hover{border-color:var(--gold);color:var(--gold)}
+
+.section{padding:85px 7%}
+.section-heading{text-align:center;margin-bottom:42px}
+.section-heading .eyebrow{margin-bottom:12px}
+.section-heading h2{
+  font-family:var(--serif);
+  font-size:clamp(32px,4vw,48px);
+  font-weight:500;
+}
+.section-heading p{
+  color:#77716a;
+  margin-top:12px;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.showcase-section{background:var(--black);color:white}
+.showcase{
+  max-width:1150px;
+  height:440px;
+  margin:auto;
+  position:relative;
+  overflow:hidden;
+  background:#222;
+}
+.showcase-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  transition:opacity .7s;
+}
+.showcase-image::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.35),transparent);
+}
+.showcase-image img{height:100%;width:100%}
+.showcase-content{
+  position:absolute;
+  z-index:2;
+  left:7%;
+  top:50%;
+  transform:translateY(-50%);
+  max-width:440px;
+}
+.showcase-content .eyebrow{margin-bottom:15px}
+.showcase-content h3{
+  font-family:var(--serif);
+  font-size:clamp(35px,5vw,57px);
+  font-weight:500;
+  margin-bottom:14px;
+}
+.showcase-content p{
+  color:#ddd;
+  font-size:13px;
+  line-height:1.8;
+  margin-bottom:23px;
+}
+.showcase-controls{
+  position:absolute;
+  z-index:3;
+  right:30px;
+  bottom:27px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.showcase-controls button{
+  background:#111b;
+  color:white;
+  border:1px solid #ffffff65;
+  width:38px;
+  height:38px;
+}
+.showcase-dots{display:flex;gap:6px;margin-right:10px}
+.showcase-dots span{
+  width:7px;height:7px;border-radius:50%;
+  background:#ffffff65;
+}
+.showcase-dots span.active{background:var(--gold)}
+
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+}
+.category-card{
+  position:relative;
+  height:220px;
+  overflow:hidden;
+  cursor:pointer;
+  background:#222;
+}
+.category-card img{
+  height:100%;
+  transition:transform .6s;
+}
+.category-card:hover img{transform:scale(1.08)}
+.category-card::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(0,0,0,.83),transparent 75%);
+}
+.category-card h3{
+  position:absolute;z-index:2;
+  bottom:20px;left:20px;
+  color:white;
+  font-family:var(--serif);
+  font-size:22px;
+  font-weight:500;
+}
+.category-card h3 span{
+  display:block;
+  color:var(--gold);
+  font:10px var(--sans);
+  letter-spacing:2px;
+  margin-top:7px;
+}
+
+.menu-section{background:#eee8de}
+.filter-row{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:35px;
+}
+.filter-button{
+  border:1px solid #d1c8bb;
+  background:transparent;
+  padding:10px 18px;
+  font-size:11px;
+  color:#514b43;
+  transition:.2s;
+}
+.filter-button.active,.filter-button:hover{
+  background:var(--black);
+  color:var(--gold);
+  border-color:var(--black);
+}
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+.product-card{
+  background:#fff;
+  overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+}
+.product-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px #00000012;
+}
+.product-image{height:245px;position:relative;overflow:hidden}
+.product-image img{height:100%;transition:transform .5s}
+.product-card:hover .product-image img{transform:scale(1.05)}
+.product-tag{
+  position:absolute;top:15px;left:15px;
+  background:var(--gold);color:#171717;
+  font-size:9px;font-weight:700;
+  letter-spacing:1px;padding:8px 11px;
+}
+.product-info{padding:22px}
+.product-info h3{
+  font-family:var(--serif);
+  font-size:23px;
+  font-weight:500;
+  margin-bottom:8px;
+}
+.product-info p{
+  color:#777;
+  font-size:12px;
+  line-height:1.7;
+  min-height:40px;
+}
+.product-bottom{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  gap:10px;margin-top:19px;
+}
+.price{font-size:15px;font-weight:700}
+.add-button{
+  background:var(--black);
+  color:var(--gold);
+  border:1px solid var(--black);
+  padding:11px 14px;
+  font-size:10px;
+  letter-spacing:.7px;
+  transition:.2s;
+}
+.add-button:hover{background:var(--gold);color:var(--black);border-color:var(--gold)}
+
+.campaign{
+  background:var(--black);
+  color:white;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:380px;
+}
+.campaign-image{min-height:350px}
+.campaign-image img{height:100%}
+.campaign-content{
+  padding:65px 12%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+}
+.campaign-content h2{
+  font-family:var(--serif);
+  font-size:clamp(34px,4vw,50px);
+  font-weight:500;
+  margin:12px 0;
+}
+.campaign-content p{
+  color:#c8c2b8;
+  font-size:13px;
+  line-height:1.8;
+  margin-bottom:24px;
+}
+
+.experience{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+.experience img{height:420px}
+.experience h2{
+  font-family:var(--serif);
+  font-size:clamp(34px,4vw,48px);
+  font-weight:500;
+  margin:14px 0 20px;
+}
+.experience p{color:#706b64;font-size:14px;line-height:2;margin-bottom:25px}
+
+.contact-strip{
+  background:#e9e1d5;
+  text-align:center;
+  padding:65px 20px;
+}
+.contact-strip h2{
+  font-family:var(--serif);
+  font-size:37px;
+  font-weight:500;
+  margin-bottom:12px;
+}
+.contact-strip p{font-size:13px;color:#716b62;line-height:1.8}
+.contact-links{
+  display:flex;justify-content:center;gap:25px;
+  flex-wrap:wrap;margin-top:22px;font-size:13px;
+}
+.contact-links a{color:#765b2c}
+
+footer{
+  background:var(--black);
+  color:white;
+  padding:55px 7% 25px;
+}
+.footer-main{
+  display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:35px;padding-bottom:40px;
+}
+.footer-brand p{
+  color:#aaa;font-size:12px;
+  line-height:1.8;max-width:270px;margin-top:17px;
+}
+.footer-column h4{
+  color:var(--gold);font-size:11px;
+  letter-spacing:2px;margin-bottom:17px;
+}
+.footer-column a{
+  display:block;color:#aaa;font-size:12px;
+  margin:11px 0;
+}
+.footer-column a:hover{color:var(--gold)}
+.copyright{
+  border-top:1px solid #ffffff20;
+  padding-top:20px;color:#888;
+  font-size:10px;text-align:center;
+}
+
+.cart-panel{
+  position:fixed;z-index:100;
+  right:-430px;top:0;
+  width:min(420px,100%);
+  height:100vh;background:var(--cream);
+  box-shadow:-10px 0 40px #0003;
+  padding:25px;transition:right .35s;
+  overflow-y:auto;
+}
+.cart-panel.open{right:0}
+.cart-head{
+  display:flex;justify-content:space-between;
+  align-items:center;padding-bottom:20px;
+  border-bottom:1px solid #d9d0c3;
+}
+.cart-head h2{font-family:var(--serif);font-size:27px}
+.close-cart{border:0;background:none;font-size:27px}
+.cart-items{padding:15px 0}
+.cart-item{
+  display:flex;justify-content:space-between;
+  gap:12px;padding:13px 0;
+  border-bottom:1px solid #ddd3c6;font-size:13px;
+}
+.cart-item button{
+  border:0;background:none;color:#a44;
+  font-size:11px;
+}
+.cart-total{
+  display:flex;justify-content:space-between;
+  padding:20px 0;font-weight:700;
+}
+.cart-empty{color:#777;font-size:13px;padding:25px 0}
+.overlay{
+  position:fixed;inset:0;background:#0008;
+  z-index:90;display:none;
+}
+.overlay.show{display:block}
+
+@media(max-width:900px){
+  header{padding:0 5%}
+  nav{gap:16px}
+  .category-grid{grid-template-columns:repeat(2,1fr)}
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  header{height:72px}
+  .logo{font-size:25px}
+  .menu-toggle{display:block}
+  nav{
+    display:none;position:absolute;top:72px;left:0;right:0;
+    background:#171717;padding:25px;
+    flex-direction:column;align-items:flex-start;
+    border-top:1px solid #ffffff20;
+  }
+  nav.open{display:flex}
+  nav a{font-size:14px}
+  .header-actions{gap:8px}
+  .header-actions .gold-button{display:none}
+  .hero{min-height:570px;padding:65px 7%}
+  .hero h1{font-size:52px}
+  .section{padding:65px 6%}
+  .showcase{height:420px}
+  .showcase-content{left:7%;right:7%}
+  .showcase-controls{right:15px;bottom:15px}
+  .category-grid{gap:10px}
+  .category-card{height:170px}
+  .category-card h3{font-size:18px;left:13px;bottom:14px}
+  .product-grid{grid-template-columns:1fr;gap:20px}
+  .product-image{height:260px}
+  .campaign{grid-template-columns:1fr}
+  .campaign-image{height:260px;min-height:0}
+  .campaign-content{padding:45px 8%}
+  .experience{grid-template-columns:1fr;gap:28px}
+  .experience img{height:300px}
+  .contact-strip h2{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-note">AN EXPERIENCE OF EXCEPTIONAL TASTE & QUALITY</div>
+
+<header>
+  <a href="#" class="logo">VILION<small>FAST FOOD RESTAURANT</small></a>
+
+  <nav id="navigation">
+    <a href="#home">Home</a>
+    <a href="#menu">Our Menu</a>
+    <a href="#showcase">Discover</a>
+    <a href="#experience">Our Story</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="cart-button" onclick="openCart()">
+      CART <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <a href="#menu" class="gold-button">Order Now</a>
+  </div>
+
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">THE VILION EXPERIENCE</div>
+    <h1>A Taste of <span>Excellence.</span></h1>
+    <p>Discover exceptional flavours, beautifully prepared and thoughtfully presented. Every visit is an invitation to enjoy something special.</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="gold-button">Explore Our Menu</a>
+      <a href="#showcase" class="outline-button">Discover Vilion</a>
+    </div>
+  </div>
+</section>
+
+<section class="section showcase-section" id="showcase">
+  <div class="section-heading">
+    <div class="eyebrow">SELECTED FOR YOU</div>
+    <h2>Discover Something Delicious</h2>
+    <p>Explore the flavours worth coming back for.</p>
+  </div>
+
+  <div class="showcase" id="showcaseBox">
+    <div class="showcase-image">
+      <img id="showcaseImage"
+        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1500&q=85"
+        alt="The Perfect Burger">
+    </div>
+    <div class="showcase-content">
+      <div class="eyebrow" id="showcaseLabel">VILION SIGNATURE</div>
+      <h3 id="showcaseTitle">The Perfect Burger</h3>
+      <p id="showcaseDescription">A deliciously prepared favourite, made for those who appreciate exceptional flavour.</p>
+      <a href="#menu" class="gold-button">Explore This Favourite</a>
+    </div>
+    <div class="showcase-controls">
+      <div class="showcase-dots" id="showcaseDots"></div>
+      <button onclick="previousSlide()" aria-label="Previous slide">‹</button>
+      <button onclick="nextSlide()" aria-label="Next slide">›</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="section-heading">
+    <div class="eyebrow">A WORLD OF FLAVOUR</div>
+    <h2>Explore Our Categories</h2>
+    <p>Something delicious for every taste and every occasion.</p>
+  </div>
+
+  <div class="category-grid">
+    <div class="category-card" onclick="filterProducts('Fast Foods')">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Burgers">
+      <h3>Fast Foods<span>EXPLORE FAVOURITES</span></h3>
+    </div>
+    <div class="category-card" onclick="filterProducts('Local Foods')">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Local food">
+      <h3>Local & Traditional<span>AUTHENTIC FLAVOURS</span></h3>
+    </div>
+    <div class="category-card" onclick="filterProducts('Main Dishes')">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80" alt="Main dishes">
+      <h3>Main Dishes<span>BEAUTIFULLY PREPARED</span></h3>
+    </div>
+    <div class="category-card" onclick="filterProducts('Drinks')">
+      <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80" alt="Drinks">
+      <h3>Drinks & Refreshments<span>REFRESH YOUR MOMENT</span></h3>
+    </div>
+  </div>
+</section>
+
+<section class="section menu-section" id="menu">
+  <div class="section-heading">
+    <div class="eyebrow">THE VILION MENU</div>
+    <h2>Our Signature Selections</h2>
+    <p>Explore a selection of favourites, prepared to make every meal memorable.</p>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-button active" onclick="filterProducts('All',this)">All Selections</button>
+    <button class="filter-button" onclick="filterProducts('Fast Foods',this)">Fast Foods</button>
+    <button class="filter-button" onclick="filterProducts('Local Foods',this)">Local Foods</button>
+    <button class="filter-button" onclick="filterProducts('Main Dishes',this)">Main Dishes</button>
+    <button class="filter-button" onclick="filterProducts('Drinks',this)">Drinks</button>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="campaign" id="offers">
+  <div class="campaign-image">
+    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1100&q=85" alt="Vilion special food selection">
+  </div>
+  <div class="campaign-content">
+    <div class="eyebrow">EXCLUSIVE EXPERIENCES</div>
+    <h2>Something Special Is Always Worth Discovering.</h2>
+    <p>Look out for exciting food packages, seasonal promotions and special selections from Vilion.</p>
+    <a href="#menu" class="gold-button">Explore Our Menu</a>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="experience">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85" alt="Elegant restaurant dining experience">
+    <div>
+      <div class="eyebrow">MORE THAN A MEAL</div>
+      <h2>The Vilion Experience</h2>
+      <p>At Vilion, every detail matters. From the flavours we serve to the experience we create, our aim is to make every visit memorable.</p>
+      <a href="#menu" class="gold-button">Discover Our Menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact-strip" id="contact">
+  <div class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</div>
+  <h2>Connect With Vilion</h2>
+  <p>For orders and enquiries, reach us through our contact details.</p>
+  <div class="contact-links">
+    <a href="tel:0740176319">Call: 0740176319</a>
+    <a href="https://wa.me/256740176319" target="_blank">WhatsApp Us</a>
+    <a href="mailto:danielkitibwa3@gmail.com">Email Vilion</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="#" class="logo">VILION<small>FAST FOOD RESTAURANT</small></a>
+      <p>A taste of excellence. Discover exceptional flavours and a dining experience worth remembering.</p>
+    </div>
+    <div class="footer-column">
+      <h4>EXPLORE</h4>
+      <a href="#home">Home</a>
+      <a href="#menu">Our Menu</a>
+      <a href="#showcase">Discover</a>
+      <a href="#experience">Our Story</a>
+    </div>
+    <div class="footer-column">
+      <h4>CONTACT</h4>
+      <a href="tel:0740176319">0740176319</a>
+      <a href="mailto:danielkitibwa3@gmail.com">Email Us</a>
+      <a href="https://wa.me/256740176319" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 VILION FAST FOOD RESTAURANT. ALL RIGHTS RESERVED.</div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h2>Your Selection</h2>
+    <button class="close-cart" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty">Your cart is waiting for something delicious.</p>
+  </div>
+  <div class="cart-total">
+    <span>Total</span>
+    <span id="cartTotal">UGX 0</span>
+  </div>
+  <button class="gold-button" style="width:100%" onclick="checkout()">Order Through WhatsApp</button>
+</aside>
+
+<script>
+const products = [
+  {
+    id:1,
+    name:"The Perfect Burger",
+    category:"Fast Foods",
+    description:"A delicious burger layered with fresh toppings.",
+    price:15000,
+    image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",
+    tag:"VILION FAVOURITE"
+  },
+  {
+    id:2,
+    name:"Signature Pizza",
+    category:"Fast Foods",
+    description:"A beautifully prepared pizza with rich flavours.",
+    price:25000,
+    image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85",
+    tag:"SIGNATURE"
+  },
+  {
+    id:3,
+    name:"Crispy Chicken",
+    category:"Fast Foods",
+    description:"Crispy, flavourful chicken prepared for enjoyment.",
+    price:18000,
+    image:"https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=900&q=85",
+    tag:"POPULAR"
+  },
+  {
+    id:4,
+    name:"Grilled Chicken Meal",
+    category:"Main Dishes",
+    description:"A satisfying grilled chicken meal with accompaniments.",
+    price:22000,
+    image:"https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=85",
+    tag:"CHEF'S SELECTION"
+  },
+  {
+    id:5,
+    name:"Fresh Garden Selection",
+    category:"Local Foods",
+    description:"A fresh selection inspired by wholesome ingredients.",
+    price:12000,
+    image:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=85",
+    tag:"FRESH SELECTION"
+  },
+  {
+    id:6,
+    name:"Refreshing Juice",
+    category:"Drinks",
+    description:"A refreshing drink to complement your meal.",
+    price:7000,
+    image:"https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85",
+    tag:"REFRESHING"
+  }
+];
+
+const showcaseSlides = [
+  {
+    title:"The Perfect Burger",
+    label:"VILION SIGNATURE",
+    description:"A deliciously prepared favourite, made for those who appreciate exceptional flavour.",
+    image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1500&q=85"
+  },
+  {
+    title:"A Taste Worth Sharing",
+    label:"MADE FOR THE MOMENT",
+    description:"Discover beautifully prepared selections made to bring people together.",
+    image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1500&q=85"
+  },
+  {
+    title:"The Art of Great Food",
+    label:"VILION FAVOURITES",
+    description:"Explore exceptional flavours and find your next favourite meal.",
+    image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1500&q=85"
+  }
+];
+
+let cart=[];
+let currentSlide=0;
+let slideTimer;
+
+function money(value){
+  return "UGX "+Number(value).toLocaleString("en-US");
+}
+
+function renderProducts(category="All"){
+  const grid=document.getElementById("productGrid");
+  const filtered=category==="All"
+    ? products
+    : products.filter(p=>p.category===category);
+
+  grid.innerHTML=filtered.map(p=>`
+    <article class="product-card">
+      <div class="product-image">
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
+        <span class="product-tag">${p.tag}</span>
+      </div>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p>${p.description}</p>
+        <div class="product-bottom">
+          <span class="price">${money(p.price)}</span>
+          <button class="add-button" onclick="addToCart(${p.id})">ADD TO CART +</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function filterProducts(category,button){
+  renderProducts(category);
+  document.querySelectorAll(".filter-button").forEach(b=>b.classList.remove("active"));
+  if(button) button.classList.add("active");
+  else{
+    document.querySelectorAll(".filter-button").forEach(b=>{
+      if(b.textContent.trim()==="All Selections" && category==="All") b.classList.add("active");
+    });
+  }
+  document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+}
+
+function addToCart(id){
+  const product=products.find(p=>p.id===id);
+  if(!product)return;
+  const existing=cart.find(item=>item.id===id);
+  if(existing) existing.quantity++;
+  else cart.push({...product,quantity:1});
+  updateCart();
+  openCart();
+}
+
+function removeFromCart(id){
+  cart=cart.filter(item=>item.id!==id);
+  updateCart();
+}
+
+function updateCart(){
+  const count=cart.reduce((sum,item)=>sum+item.quantity,0);
+  const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+  document.getElementById("cartCount").textContent=count;
+  document.getElementById("cartTotal").textContent=money(total);
+
+  const container=document.getElementById("cartItems");
+  if(!cart.length){
+    container.innerHTML='<p class="cart-empty">Your cart is waiting for something delicious.</p>';
+    return;
+  }
+
+  container.innerHTML=cart.map(item=>`
+    <div class="cart-item">
+      <div>
+        <strong>${item.name}</strong><br>
+        ${item.quantity} × ${money(item.price)}
+      </div>
+      <button onclick="removeFromCart(${item.id})">REMOVE</button>
+    </div>
+  `).join("");
+}
+
+function openCart(){
+  document.getElementById("cartPanel").classList.add("open");
+  document.getElementById("overlay").classList.add("show");
+}
+
+function closeCart(){
+  document.getElementById("cartPanel").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function checkout(){
+  if(!cart.length){
+    alert("Please add a product to your cart first.");
+    return;
+  }
+
+  const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+  let message="Hello Vilion, I would like to place an order:%0A%0A";
+
+  cart.forEach(item=>{
+    message+=encodeURIComponent(item.name+" x "+item.quantity+" - "+money(item.price*item.quantity))+"%0A";
+  });
+
+  message+="%0ATotal: "+encodeURIComponent(money(total));
+  message+="%0A%0APlease guide me through completing my order.";
+
+  window.open("https://wa.me/256740176319?text="+message,"_blank");
+}
+
+function showSlide(index){
+  currentSlide=(index+showcaseSlides.length)%showcaseSlides.length;
+  const slide=showcaseSlides[currentSlide];
+
+  document.getElementById("showcaseImage").src=slide.image;
+  document.getElementById("showcaseImage").alt=slide.title;
+  document.getElementById("showcaseTitle").textContent=slide.title;
+  document.getElementById("showcaseLabel").textContent=slide.label;
+  document.getElementById("showcaseDescription").textContent=slide.description;
+
+  document.querySelectorAll(".showcase-dots span").forEach((dot,i)=>{
+    dot.classList.toggle("active",i===currentSlide);
+  });
+}
+
+function nextSlide(){showSlide(currentSlide+1)}
+function previousSlide(){showSlide(currentSlide-1)}
+
+function startShowcase(){
+  clearInterval(slideTimer);
+  slideTimer=setInterval(nextSlide,3000);
+}
+
+function toggleMenu(){
+  document.getElementById("navigation").classList.toggle("open");
+}
+
+document.querySelectorAll("#navigation a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("navigation").classList.remove("open");
+  });
+});
+
+document.getElementById("showcaseDots").innerHTML=
+  showcaseSlides.map((slide,i)=>`<span class="${i===0?'active':''}"></span>`).join("");
+
+renderProducts();
+updateCart();
+startShowcase();
+</script>
+
+</body>
+</html>
